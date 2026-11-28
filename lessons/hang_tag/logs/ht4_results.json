@@ -1,0 +1,240 @@
+{
+ "wall": {
+  "variant": "wall",
+  "checkpoint": "D:\\play2perfect\\pretrained_policy\\model.pth",
+  "num_envs": 1024,
+  "steps": 1467,
+  "unfinished": 0,
+  "bad_init": 79,
+  "valid": 945,
+  "lifted": 0.9873015873015873,
+  "reach_pre": 0.9291005291005291,
+  "reach_hang": 0.4740740740740741,
+  "retract": 0.0,
+  "official_success": 0.4740740740740741,
+  "official_goal_ratio": 0.7015873193740845,
+  "reasons": {
+   "timeout": 0.9809523809523809,
+   "fall": 0.01904761904761905,
+   "hand_far": 0.0,
+   "max_successes": 0.0,
+   "dropped": 0.0
+  },
+  "t_lift": [
+   1.6
+  ],
+  "t_pre": [
+   2.7
+  ],
+  "t_hang": [
+   5.8
+  ],
+  "stuck_pre": {
+   "frac": 0.0582010582010582,
+   "min_err_mm": [
+    52.3,
+    72.3,
+    91.8
+   ],
+   "pos_err_mm": [
+    16.6,
+    24.8,
+    41.7
+   ],
+   "ang_err_deg": [
+    53.2,
+    139.7,
+    151.4
+   ],
+   "flipped": 0.2545454502105713,
+   "within_30mm": 0.16363635659217834
+  },
+  "stuck_hang": {
+   "frac": 0.455026455026455,
+   "min_err_mm": [
+    26.4,
+    47.8,
+    51.7
+   ],
+   "dx_mm": [
+    -6.6,
+    -2.5,
+    5.5
+   ],
+   "dy_mm": [
+    3.0,
+    6.3,
+    11.9
+   ],
+   "dz_mm": [
+    -20.6,
+    -4.7,
+    7.2
+   ],
+   "ang_err_deg": [
+    6.6,
+    20.0,
+    25.6
+   ],
+   "rot_x_deg": [
+    1.1,
+    3.3,
+    14.1
+   ],
+   "rot_y_deg": [
+    1.1,
+    3.2,
+    7.3
+   ],
+   "rot_z_deg": [
+    1.0,
+    7.5,
+    19.6
+   ]
+  },
+  "retract_phase": {
+   "n": 448,
+   "steps": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "mean_err_mm": [
+    9.8,
+    13.9,
+    20.9
+   ],
+   "frac_within_ret": [
+    0.0,
+    2.7,
+    19.8
+   ],
+   "frac_within_ins": [
+    25.8,
+    74.7,
+    97.8
+   ],
+   "never_within_ret": 0.3794642984867096
+  },
+  "hang_no_retract": 0.4740740740740741
+ },
+ "nowall": {
+  "variant": "nowall",
+  "checkpoint": "D:\\play2perfect\\pretrained_policy\\model.pth",
+  "num_envs": 1024,
+  "steps": 1533,
+  "unfinished": 0,
+  "bad_init": 77,
+  "valid": 947,
+  "lifted": 0.989440337909187,
+  "reach_pre": 0.9303062302006336,
+  "reach_hang": 0.9292502639915523,
+  "retract": 0.0010559662090813093,
+  "official_success": 0.9292502639915523,
+  "official_goal_ratio": 0.9297782778739929,
+  "reasons": {
+   "timeout": 0.986272439281943,
+   "fall": 0.012671594508975714,
+   "hand_far": 0.0,
+   "max_successes": 0.0010559662090813093,
+   "dropped": 0.0
+  },
+  "t_lift": [
+   1.6
+  ],
+  "t_pre": [
+   2.7
+  ],
+  "t_hang": [
+   4.2
+  ],
+  "stuck_pre": {
+   "frac": 0.059134107708553325,
+   "min_err_mm": [
+    55.8,
+    79.1,
+    111.3
+   ],
+   "pos_err_mm": [
+    20.0,
+    24.6,
+    40.8
+   ],
+   "ang_err_deg": [
+    99.5,
+    140.0,
+    159.0
+   ],
+   "flipped": 0.3392857313156128,
+   "within_30mm": 0.0892857164144516
+  },
+  "stuck_hang": {
+   "frac": 0.0010559662090813093,
+   "min_err_mm": [
+    18.4,
+    18.4,
+    18.4
+   ],
+   "dx_mm": [
+    -1.6,
+    -1.6,
+    -1.6
+   ],
+   "dy_mm": [
+    6.6,
+    6.6,
+    6.6
+   ],
+   "dz_mm": [
+    -0.4,
+    -0.4,
+    -0.4
+   ],
+   "ang_err_deg": [
+    34.1,
+    34.1,
+    34.1
+   ],
+   "rot_x_deg": [
+    33.6,
+    33.6,
+    33.6
+   ],
+   "rot_y_deg": [
+    5.7,
+    5.7,
+    5.7
+   ],
+   "rot_z_deg": [
+    1.8,
+    1.8,
+    1.8
+   ]
+  },
+  "retract_phase": {
+   "n": 880,
+   "steps": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "mean_err_mm": [
+    8.6,
+    9.8,
+    11.1
+   ],
+   "frac_within_ret": [
+    5.5,
+    15.5,
+    32.7
+   ],
+   "frac_within_ins": [
+    89.5,
+    97.7,
+    100.0
+   ],
+   "never_within_ret": 0.07499999552965164
+  },
+  "hang_no_retract": 0.928194297782471
+ }
+}

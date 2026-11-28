@@ -1,0 +1,7 @@
+- env.scene.num_envs=3072
+- agent.params.config.expl_coef_block_size=512
+- agent.params.config.minibatch_size=24576
+- agent.params.config.central_value_config.minibatch_size=24576
+- agent.params.config.save_frequency=250
+- agent.params.config.max_epochs=2000
+- agent.params.config.name=0_finetune_hangtag

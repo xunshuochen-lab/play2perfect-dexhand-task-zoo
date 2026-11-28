@@ -1,0 +1,60 @@
+﻿[ht5] 训练目录：D:\play2perfect\outputs\2026-11-27\17-10-16；任务 hang_tag_hole3
+训练目录: D:\play2perfect\outputs\2026-11-27\17-10-16
+共 95 个指标
+  rewards/step                                  起点     -11.96  终点       5950  最大       5998
+  episode_lengths/step                          起点      22.75  终点        370  最大      900.3
+  episode_final/success_ratio                   起点          0  终点     0.9085  最大     0.9165
+  episode_final/all_goals_hit                   起点          0  终点        0.9  最大     0.9113
+  episode_final/retract_success                 起点          0  终点     0.8143  最大      0.829
+  successes                                     起点          0  终点      1.824  最大      1.879
+  episode_final/done_fall                       起点       0.75  终点    0.08133  最大     0.9844
+  episode_final/done_timeout                    起点          0  终点     0.1033  最大     0.8793
+  episode_cumulative/keypoint_rew               起点          0  终点      37.63  最大         41
+  episode_cumulative/bonus_rew                  起点          0  终点       6750  最大   2.37e+04
+  episode_cumulative/retract_rew                起点          0  终点       4080  最大       4145
+  episode_cumulative/fingertip_delta_rew        起点     0.5995  终点      57.36  最大      58.51
+  info/kl                                       起点      5.984  终点       2.59  最大      5.984
+已保存: D:\robot_twin\play2perfect_lessons\figures\curves_2026-11-27_17-10-16.png
+[ht5] 要评估的存档：ep250，ep1000，ep2000，best
+[ht5] base：之前评过了，直接读 ht4_results_hang_tag_hole3_base.json
+[ht5] l5_ep2000：之前评过了，直接读 ht4_results_hang_tag_hole3_l5_ep2000.json
+[ht5] 评估 ep250：D:\play2perfect\outputs\2026-11-27\17-10-16\0_finetune_hangtag_hole3\nn\last_0_finetune_hangtag_hole3_ep_250_rew_1707.8431.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-27\17-10-16\0_finetune_hangtag_hole3\nn\last_0_finetune_hangtag_hole3_ep_250_rew_1707.8431.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_ep250.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 评估完成：1658 步，用时 85 s
+[ht5] 评估 ep1000：D:\play2perfect\outputs\2026-11-27\17-10-16\0_finetune_hangtag_hole3\nn\last_0_finetune_hangtag_hole3_ep_1000_rew_5233.8506.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-27\17-10-16\0_finetune_hangtag_hole3\nn\last_0_finetune_hangtag_hole3_ep_1000_rew_5233.8506.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_ep1000.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 评估完成：1452 步，用时 62 s
+[ht5] 评估 ep2000：D:\play2perfect\outputs\2026-11-27\17-10-16\0_finetune_hangtag_hole3\nn\last_0_finetune_hangtag_hole3_ep_2000_rew__5955.7515_.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-27\17-10-16\0_finetune_hangtag_hole3\nn\last_0_finetune_hangtag_hole3_ep_2000_rew__5955.7515_.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_ep2000.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 评估完成：1285 步，用时 86 s
+[ht5] 评估 best：D:\play2perfect\outputs\2026-11-27\17-10-16\0_finetune_hangtag_hole3\nn\0_finetune_hangtag_hole3.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-27\17-10-16\0_finetune_hangtag_hole3\nn\0_finetune_hangtag_hole3.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_best.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 评估完成：1252 步，用时 84 s
+
+==================================================================================================================
+                                     基线（不微调）     l5_ep2000         ep250        ep1000        ep2000          best
+------------------------------------------------------------------------------------------------------------------
+有效回合                                     942           949           944           951           945           945
+1. 举起来                                 98.5%         98.9%         98.9%         98.5%         98.5%         98.5%
+2. 到预挂位                                91.9%         95.9%         94.4%         95.1%         95.7%         96.7%
+3. 到挂好位                                55.0%         50.7%         77.9%         86.2%         92.6%         93.9%
+4. 松手撤离                                 0.2%         43.2%          0.8%         64.0%         75.1%         75.2%
+没挂上，最后停在挂钩下面                            6.4%         17.2%          1.2%          1.3%          0.6%          0.2%
+没挂上，已穿进但差一点                             3.8%          1.2%          6.2%          2.1%          0.1%          1.2%
+钻到挂钩下面后又挂上了                            13.8%          6.4%         10.5%         13.9%         29.6%         18.8%
+用时：到挂好位 (s)                              6.7           6.3           6.1           4.4           3.7           3.8
+撤离阶段平均误差 (mm)                             14             9            14            14            12            12
+  <= 7.5 mm 时间占比 (%)                      10            26             2             3            24            31
+掉地上结束                                   2.1%          2.4%          1.3%          1.1%          1.1%          0.5%
+撤离时手离挂牌 (cm，连杆原点)                        1.5           2.2           1.8           2.2           1.7           1.6
+撤离时手腕挪开 (cm)                            12.2           5.1           5.8           4.9           5.7           5.6
+==================================================================================================================
+提醒：1024 个回合的评估，两次成功率相差不到约 4.5 个百分点，可能只是运气（第 4 课练习 1）。

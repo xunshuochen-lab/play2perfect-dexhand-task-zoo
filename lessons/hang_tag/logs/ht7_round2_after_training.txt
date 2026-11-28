@@ -1,0 +1,87 @@
+﻿[ht5] 训练目录：D:\play2perfect\outputs\2026-11-27\20-56-38；任务 hang_tag_hole3
+训练目录: D:\play2perfect\outputs\2026-11-27\20-56-38
+共 95 个指标
+  rewards/step                                  起点     -7.141  终点       6469  最大       6543
+  episode_lengths/step                          起点         27  终点      351.1  最大      755.8
+  episode_final/success_ratio                   起点          0  终点     0.9107  最大      0.925
+  episode_final/all_goals_hit                   起点          0  终点     0.9053  最大       0.92
+  episode_final/retract_success                 起点          0  终点     0.7983  最大     0.8177
+  successes                                     起点          0  终点      1.764  最大      1.904
+  episode_final/done_fall                       起点     0.8571  终点    0.08333  最大     0.9565
+  episode_final/done_timeout                    起点          0  终点     0.1167  最大     0.8139
+  episode_cumulative/keypoint_rew               起点          0  终点      33.49  最大      38.88
+  episode_cumulative/bonus_rew                  起点          0  终点  1.077e+04  最大  2.807e+04
+  episode_cumulative/retract_rew                起点          0  终点       4572  最大       4642
+  episode_cumulative/fingertip_delta_rew        起点      1.935  终点      58.43  最大      59.33
+  info/kl                                       起点      5.332  终点    0.01157  最大      5.332
+已保存: D:\robot_twin\play2perfect_lessons\figures\curves_2026-11-27_20-56-38.png
+[ht5] 要评估的存档：ep125，ep500，ep1125，ep2000，ep3000，best
+[ht5] 撤离判据：指尖到挂牌原点平均 > 20 cm（所有列都用这个判据评）
+[ht5] base_r20：之前评过了，直接读 ht4_results_hang_tag_hole3_base_r20.json
+[ht5] l6_ep2000_r20：之前评过了，直接读 ht4_results_hang_tag_hole3_l6_ep2000_r20.json
+[ht5] 评估 l7r1_ep2000_r20：D:\play2perfect\outputs\2026-11-27\19-39-15\0_finetune_hangtag_retract20\nn\last_0_finetune_hangtag_retract20_ep_2000_rew__8366.253_.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-27\19-39-15\0_finetune_hangtag_retract20\nn\last_0_finetune_hangtag_retract20_ep_2000_rew__8366.253_.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_l7r1_ep2000_r20.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 撤离判据：指尖到挂牌原点平均 > 20 cm，且挂牌 <= 7.5 mm
+   [ht4] 评估完成：1334 步，用时 50 s
+[ht5] 评估 l7r2_ep125_r20：D:\play2perfect\outputs\2026-11-27\20-56-38\0_finetune_hangtag_retract20_cap\nn\last_0_finetune_hangtag_retract20_cap_ep_125_rew_3666.494.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-27\20-56-38\0_finetune_hangtag_retract20_cap\nn\last_0_finetune_hangtag_retract20_cap_ep_125_rew_3666.494.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_l7r2_ep125_r20.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 撤离判据：指尖到挂牌原点平均 > 20 cm，且挂牌 <= 7.5 mm
+   [ht4] 评估完成：1372 步，用时 47 s
+[ht5] 评估 l7r2_ep500_r20：D:\play2perfect\outputs\2026-11-27\20-56-38\0_finetune_hangtag_retract20_cap\nn\last_0_finetune_hangtag_retract20_cap_ep_500_rew_6049.801.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-27\20-56-38\0_finetune_hangtag_retract20_cap\nn\last_0_finetune_hangtag_retract20_cap_ep_500_rew_6049.801.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_l7r2_ep500_r20.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 撤离判据：指尖到挂牌原点平均 > 20 cm，且挂牌 <= 7.5 mm
+   [ht4] 评估完成：1318 步，用时 47 s
+[ht5] 评估 l7r2_ep1125_r20：D:\play2perfect\outputs\2026-11-27\20-56-38\0_finetune_hangtag_retract20_cap\nn\last_0_finetune_hangtag_retract20_cap_ep_1125_rew_6311.7944.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-27\20-56-38\0_finetune_hangtag_retract20_cap\nn\last_0_finetune_hangtag_retract20_cap_ep_1125_rew_6311.7944.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_l7r2_ep1125_r20.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 撤离判据：指尖到挂牌原点平均 > 20 cm，且挂牌 <= 7.5 mm
+   [ht4] 评估完成：1367 步，用时 49 s
+[ht5] 评估 l7r2_ep2000_r20：D:\play2perfect\outputs\2026-11-27\20-56-38\0_finetune_hangtag_retract20_cap\nn\last_0_finetune_hangtag_retract20_cap_ep_2000_rew_6436.5005.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-27\20-56-38\0_finetune_hangtag_retract20_cap\nn\last_0_finetune_hangtag_retract20_cap_ep_2000_rew_6436.5005.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_l7r2_ep2000_r20.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 撤离判据：指尖到挂牌原点平均 > 20 cm，且挂牌 <= 7.5 mm
+   [ht4] 评估完成：1390 步，用时 50 s
+[ht5] 评估 l7r2_ep3000_r20：D:\play2perfect\outputs\2026-11-27\20-56-38\0_finetune_hangtag_retract20_cap\nn\last_0_finetune_hangtag_retract20_cap_ep_3000_rew__6474.4766_.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-27\20-56-38\0_finetune_hangtag_retract20_cap\nn\last_0_finetune_hangtag_retract20_cap_ep_3000_rew__6474.4766_.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_l7r2_ep3000_r20.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 撤离判据：指尖到挂牌原点平均 > 20 cm，且挂牌 <= 7.5 mm
+   [ht4] 评估完成：1269 步，用时 46 s
+[ht5] 评估 l7r2_best_r20：D:\play2perfect\outputs\2026-11-27\20-56-38\0_finetune_hangtag_retract20_cap\nn\0_finetune_hangtag_retract20_cap.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-27\20-56-38\0_finetune_hangtag_retract20_cap\nn\0_finetune_hangtag_retract20_cap.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_l7r2_best_r20.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 撤离判据：指尖到挂牌原点平均 > 20 cm，且挂牌 <= 7.5 mm
+   [ht4] 评估完成：1222 步，用时 44 s
+
+============================================================================================================================================================
+                                     基线（不微调）     l6_ep2000   l7r1_ep2000    l7r2_ep125    l7r2_ep500   l7r2_ep1125   l7r2_ep2000   l7r2_ep3000     l7r2_best
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+有效回合                                     942           945           945           946           943           945           948           944           940
+1. 举起来                                 98.5%         98.6%         97.8%         98.3%         98.5%         98.8%         98.5%         97.9%         97.9%
+2. 到预挂位                                91.9%         95.9%         95.7%         95.0%         96.1%         95.0%         94.5%         96.1%         95.9%
+3. 到挂好位                                55.0%         92.9%         93.8%         88.9%         93.4%         92.4%         93.0%         95.0%         95.4%
+4. 松手撤离                                 0.0%          6.3%         71.5%         35.9%         63.0%         70.3%         72.4%         80.3%         75.1%
+挂上了、没撤离成功                              55.0%         86.6%         22.2%         53.0%         30.4%         22.1%         20.7%         14.7%         20.3%
+  其中手一直没撤够                             54.2%         54.4%          0.0%          0.1%          0.0%          0.0%          0.0%          0.0%          0.0%
+  其中手撤够了、挂牌已偏                           0.7%         32.2%         22.2%         52.9%         30.4%         22.1%         20.7%         14.7%         20.3%
+没挂上，最后停在挂钩下面                            6.4%          0.5%          0.0%          0.1%          0.0%          0.1%          0.1%          0.1%          0.0%
+没挂上，已穿进但差一点                             3.8%          0.4%          0.7%          1.9%          1.3%          1.7%          0.6%          0.4%          0.2%
+钻到挂钩下面后又挂上了                            13.8%         39.3%         25.0%         28.6%         25.0%         46.7%         44.4%         28.6%         50.0%
+用时：到挂好位 (s)                              6.7           3.7           3.4           4.1           3.7           3.6           3.5           3.3           3.3
+撤离阶段平均误差 (mm)                             14            32            13            12            10             9            10             9             9
+  <= 7.5 mm 时间占比 (%)                      10            11            11             3            31            34            30            37            33
+掉地上结束                                   2.1%          1.3%          1.5%          1.0%          0.8%          1.2%          1.1%          1.1%          0.9%
+撤离时指尖到挂牌原点 (cm)                            -          22.1          20.9          20.0          19.9          19.9          19.9          19.9          19.9
+撤离时手离挂牌 (cm，连杆原点)                          -          11.2           9.8           7.4          10.8          10.7           9.6           9.8           9.8
+撤离时手腕挪开 (cm)                               -          18.8          12.3          10.8          10.7          11.2          10.8          11.3          11.1
+============================================================================================================================================================
+提醒：1024 个回合的评估，两次成功率相差不到约 4.5 个百分点，可能只是运气（第 4 课练习 1）。

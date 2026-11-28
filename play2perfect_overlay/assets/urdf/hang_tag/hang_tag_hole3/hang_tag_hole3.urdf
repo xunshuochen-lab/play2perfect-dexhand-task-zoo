@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<!--
+  挂牌：长方体手柄（沿 +x）+ 带方孔的方框头。原点在手柄中心，孔的轴线是 z。
+  第 6 课的版本：孔 3 x 3 cm，其余和 hang_tag 一样。
+  由 play2perfect_lessons/hang_tag/ht1_make_parts.py 生成，不要手改；改尺寸请改 hang_tag_design.py。
+-->
+<robot name="hang_tag_hole3">
+  <material name="handle_mat"><color rgba="0.550 0.270 0.070 1.000"/></material>
+  <material name="bar_near_mat"><color rgba="0.500 0.500 0.550 1.000"/></material>
+  <material name="bar_far_mat"><color rgba="0.500 0.500 0.550 1.000"/></material>
+  <material name="side_left_mat"><color rgba="0.500 0.500 0.550 1.000"/></material>
+  <material name="side_right_mat"><color rgba="0.500 0.500 0.550 1.000"/></material>
+  <link name="hang_tag_hole3">
+    <visual>  <!-- handle -->
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.150000 0.025000 0.020000"/></geometry>
+      <material name="handle_mat"/>
+    </visual>
+    <visual>  <!-- bar_near -->
+      <origin xyz="0.082500 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.015000 0.080000 0.020000"/></geometry>
+      <material name="bar_near_mat"/>
+    </visual>
+    <visual>  <!-- bar_far -->
+      <origin xyz="0.127500 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.015000 0.080000 0.020000"/></geometry>
+      <material name="bar_far_mat"/>
+    </visual>
+    <visual>  <!-- side_left -->
+      <origin xyz="0.105000 0.027500 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.030000 0.025000 0.020000"/></geometry>
+      <material name="side_left_mat"/>
+    </visual>
+    <visual>  <!-- side_right -->
+      <origin xyz="0.105000 -0.027500 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.030000 0.025000 0.020000"/></geometry>
+      <material name="side_right_mat"/>
+    </visual>
+    <collision>  <!-- handle -->
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.150000 0.025000 0.020000"/></geometry>
+    </collision>
+    <collision>  <!-- bar_near -->
+      <origin xyz="0.082500 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.015000 0.080000 0.020000"/></geometry>
+    </collision>
+    <collision>  <!-- bar_far -->
+      <origin xyz="0.127500 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.015000 0.080000 0.020000"/></geometry>
+    </collision>
+    <collision>  <!-- side_left -->
+      <origin xyz="0.105000 0.027500 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.030000 0.025000 0.020000"/></geometry>
+    </collision>
+    <collision>  <!-- side_right -->
+      <origin xyz="0.105000 -0.027500 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.030000 0.025000 0.020000"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.070909 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.092400"/>
+      <inertia ixx="4.4522e-05" ixy="0.0000e+00" ixz="0.0000e+00" iyy="3.0465e-04" iyz="0.0000e+00" izz="3.4302e-04"/>
+    </inertial>
+  </link>
+</robot>

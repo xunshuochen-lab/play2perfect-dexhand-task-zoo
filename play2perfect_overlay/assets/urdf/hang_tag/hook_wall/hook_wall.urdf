@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!--
+  墙板 + 方形挂钩。原点在墙板底面中心（放在桌面上），挂钩沿 +y 伸出（朝向机器人）。
+  由 play2perfect_lessons/hang_tag/ht1_make_parts.py 生成，不要手改；改尺寸请改 hang_tag_design.py。
+-->
+<robot name="hook_wall">
+  <material name="wall_mat"><color rgba="0.850 0.820 0.750 1.000"/></material>
+  <material name="peg_mat"><color rgba="0.200 0.450 0.800 1.000"/></material>
+  <link name="hook_wall">
+    <visual>  <!-- wall -->
+      <origin xyz="0.000000 0.000000 0.200000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.120000 0.020000 0.400000"/></geometry>
+      <material name="wall_mat"/>
+    </visual>
+    <visual>  <!-- peg -->
+      <origin xyz="0.000000 0.070000 0.335000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.020000 0.120000 0.020000"/></geometry>
+      <material name="peg_mat"/>
+    </visual>
+    <collision>  <!-- wall -->
+      <origin xyz="0.000000 0.000000 0.200000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.120000 0.020000 0.400000"/></geometry>
+    </collision>
+    <collision>  <!-- peg -->
+      <origin xyz="0.000000 0.070000 0.335000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.020000 0.120000 0.020000"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.000000 0.003333 0.206429" rpy="0 0 0"/>
+      <mass value="10.000000"/>
+      <inertia ixx="1.0000e-01" ixy="0.0000e+00" ixz="0.0000e+00" iyy="1.0000e-01" iyz="0.0000e+00" izz="1.0000e-01"/>
+    </inertial>
+  </link>
+</robot>

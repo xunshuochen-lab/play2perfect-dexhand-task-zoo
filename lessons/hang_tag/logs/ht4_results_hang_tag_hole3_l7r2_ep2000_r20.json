@@ -1,0 +1,247 @@
+{
+ "wall": {
+  "variant": "wall",
+  "problem": "hang_tag_hole3",
+  "checkpoint": "D:\\play2perfect\\outputs\\2026-11-27\\20-56-38\\0_finetune_hangtag_retract20_cap\\nn\\last_0_finetune_hangtag_retract20_cap_ep_2000_rew_6436.5005.pth",
+  "num_envs": 1024,
+  "steps": 1390,
+  "unfinished": 0,
+  "bad_init": 76,
+  "valid": 948,
+  "lifted": 0.9852320675105485,
+  "reach_pre": 0.9451476793248945,
+  "reach_hang": 0.930379746835443,
+  "retract": 0.7236286919831224,
+  "official_success": 0.930379746835443,
+  "official_goal_ratio": 0.9377636909484863,
+  "reasons": {
+   "timeout": 0.26582278481012656,
+   "fall": 0.010548523206751054,
+   "hand_far": 0.0,
+   "max_successes": 0.7236286919831224,
+   "dropped": 0.0
+  },
+  "t_lift": [
+   1.6
+  ],
+  "t_pre": [
+   2.4
+  ],
+  "t_hang": [
+   3.5
+  ],
+  "stuck_pre": {
+   "frac": 0.04008438818565401,
+   "min_err_mm": [
+    15.0,
+    68.9,
+    165.8
+   ],
+   "pos_err_mm": [
+    10.3,
+    20.6,
+    67.9
+   ],
+   "ang_err_deg": [
+    7.0,
+    25.2,
+    92.9
+   ],
+   "flipped": 0.18421052396297455,
+   "within_30mm": 0.42105263471603394
+  },
+  "stuck_hang": {
+   "frac": 0.014767932489451477,
+   "min_err_mm": [
+    16.6,
+    48.0,
+    57.4
+   ],
+   "dx_mm": [
+    -2.0,
+    1.5,
+    8.2
+   ],
+   "dy_mm": [
+    7.4,
+    14.2,
+    21.4
+   ],
+   "dz_mm": [
+    0.4,
+    1.2,
+    2.6
+   ],
+   "ang_err_deg": [
+    7.3,
+    20.7,
+    35.5
+   ],
+   "rot_x_deg": [
+    4.2,
+    12.8,
+    30.3
+   ],
+   "rot_y_deg": [
+    3.3,
+    6.5,
+    17.1
+   ],
+   "rot_z_deg": [
+    1.0,
+    2.7,
+    7.7
+   ]
+  },
+  "hang_stage": {
+   "last": {
+    "under": 0.07142857142857142,
+    "threaded": 0.42857142857142855,
+    "front": 0.07142857142857142,
+    "above": 0.0,
+    "other": 0.42857142857142855
+   },
+   "ever_under": 0.010044642857142858,
+   "n_ever_under": 9,
+   "recovered": 0.4444444444444444,
+   "under_s": [
+    1.2,
+    1.2,
+    1.2
+   ]
+  },
+  "retract_phase": {
+   "n": 881,
+   "steps": [
+    0.6,
+    0.7,
+    0.9
+   ],
+   "mean_err_mm": [
+    8.4,
+    9.8,
+    12.3
+   ],
+   "frac_within_ret": [
+    2.6,
+    30.4,
+    51.2
+   ],
+   "frac_within_ins": [
+    69.0,
+    90.3,
+    100.0
+   ],
+   "never_within_ret": 0.19523270428180695
+  },
+  "hang_no_retract": 0.20675105485232068,
+  "retract_dist": 0.2,
+  "no_retract_why": {
+   "n": 196,
+   "timeout": 1.0,
+   "fall": 0.0,
+   "never_far": 0.0,
+   "max_ftd_cm": [],
+   "far_but_off": 1.0,
+   "err_first_far_mm": [
+    8.9,
+    10.5,
+    14.7
+   ],
+   "end_err_mm": [
+    8.4,
+    9.0,
+    9.7
+   ],
+   "end_ftd_cm": [
+    31.0,
+    32.5,
+    33.9
+   ],
+   "end_gap_cm": [
+    23.9,
+    25.2,
+    26.4
+   ],
+   "end_touch": 0.005102040711790323,
+   "end_err_ok": 0.0,
+   "ever_ok": 0.22959183156490326,
+   "err_min_mm": [
+    7.6,
+    8.1,
+    8.9
+   ],
+   "touch_frac": [
+    2.8,
+    3.5,
+    3.9
+   ],
+   "ever_away": 1.0,
+   "away_min_err_mm": [
+    7.8,
+    8.4,
+    9.0
+   ],
+   "away_ok": 0.13265305757522583,
+   "away_err_mm": [
+    8.4,
+    9.0,
+    9.7
+   ],
+   "away_dx_mm": [
+    -3.6,
+    -2.8,
+    -0.2
+   ],
+   "away_dy_mm": [
+    6.2,
+    7.0,
+    8.0
+   ],
+   "away_dz_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_rot_x_deg": [
+    0.9,
+    1.9,
+    3.6
+   ],
+   "away_rot_y_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_rot_z_deg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "retract_how": {
+   "n": 686,
+   "ftd_cm": [
+    19.7,
+    19.9,
+    20.2
+   ],
+   "gap_cm": [
+    9.2,
+    9.6,
+    10.2
+   ],
+   "touch": 0.0,
+   "wrist_move_cm": [
+    10.3,
+    10.8,
+    11.3
+   ],
+   "t_release_s": [
+    0.6,
+    0.7,
+    0.7
+   ]
+  }
+ }
+}

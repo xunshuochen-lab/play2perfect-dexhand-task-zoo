@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+MUJOCO_LOG.TXT
+# ht4_zero_shot.py 运行时自己生成的"隐形墙"URDF
+lessons/hang_tag/urdf_nowall/
+# 训练输出、原始 Isaac Sim 日志
+outputs/
+*.log

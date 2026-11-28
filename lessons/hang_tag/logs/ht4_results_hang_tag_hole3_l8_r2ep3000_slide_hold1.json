@@ -1,0 +1,318 @@
+{
+ "wall": {
+  "variant": "wall",
+  "problem": "hang_tag_hole3",
+  "checkpoint": "D:\\play2perfect\\outputs\\2026-11-27\\20-56-38\\0_finetune_hangtag_retract20_cap\\nn\\last_0_finetune_hangtag_retract20_cap_ep_3000_rew__6474.4766_.pth",
+  "num_envs": 1024,
+  "steps": 990,
+  "unfinished": 0,
+  "bad_init": 80,
+  "valid": 944,
+  "lifted": 0.9788135593220338,
+  "reach_pre": 0.961864406779661,
+  "reach_hang": 0.9502118644067796,
+  "retract": 0.9491525423728814,
+  "official_success": 0.9502118644067796,
+  "official_goal_ratio": 0.9560381174087524,
+  "reasons": {
+   "timeout": 0.0423728813559322,
+   "fall": 0.00847457627118644,
+   "hand_far": 0.0,
+   "max_successes": 0.9491525423728814,
+   "dropped": 0.0
+  },
+  "t_lift": [
+   1.6
+  ],
+  "t_pre": [
+   2.2
+  ],
+  "t_hang": [
+   3.3
+  ],
+  "stuck_pre": {
+   "frac": 0.01694915254237288,
+   "min_err_mm": [
+    127.4,
+    162.9,
+    194.4
+   ],
+   "pos_err_mm": [
+    71.8,
+    104.5,
+    144.3
+   ],
+   "ang_err_deg": [
+    62.9,
+    115.7,
+    151.6
+   ],
+   "flipped": 0.3125,
+   "within_30mm": 0.0625
+  },
+  "stuck_hang": {
+   "frac": 0.011652542372881356,
+   "min_err_mm": [
+    22.1,
+    51.5,
+    80.6
+   ],
+   "dx_mm": [
+    -6.7,
+    -0.7,
+    1.6
+   ],
+   "dy_mm": [
+    6.4,
+    18.3,
+    68.9
+   ],
+   "dz_mm": [
+    -1.5,
+    0.1,
+    5.4
+   ],
+   "ang_err_deg": [
+    1.8,
+    9.8,
+    15.4
+   ],
+   "rot_x_deg": [
+    0.5,
+    7.8,
+    14.7
+   ],
+   "rot_y_deg": [
+    0.6,
+    2.4,
+    5.9
+   ],
+   "rot_z_deg": [
+    0.6,
+    1.9,
+    3.5
+   ]
+  },
+  "hang_stage": {
+   "last": {
+    "under": 0.0,
+    "threaded": 0.36363636363636365,
+    "front": 0.2727272727272727,
+    "above": 0.0,
+    "other": 0.36363636363636365
+   },
+   "ever_under": 0.007709251101321586,
+   "n_ever_under": 7,
+   "recovered": 0.14285714285714285,
+   "under_s": []
+  },
+  "retract_phase": {
+   "n": 897,
+   "steps": [
+    1.5,
+    1.6,
+    1.8
+   ],
+   "mean_err_mm": [
+    6.3,
+    7.5,
+    9.5
+   ],
+   "frac_within_ret": [
+    53.5,
+    75.8,
+    86.3
+   ],
+   "frac_within_ins": [
+    88.3,
+    94.6,
+    100.0
+   ],
+   "never_within_ret": 0.12820513546466827
+  },
+  "hang_no_retract": 0.001059322033898305,
+  "retract_dist": 0.2,
+  "no_retract_why": {
+   "n": 1,
+   "timeout": 1.0,
+   "fall": 0.0,
+   "never_far": 0.0,
+   "max_ftd_cm": [],
+   "far_but_off": 1.0,
+   "err_first_far_mm": [
+    58.1,
+    58.1,
+    58.1
+   ],
+   "end_err_mm": [
+    9.4,
+    9.4,
+    9.4
+   ],
+   "end_ftd_cm": [
+    30.7,
+    30.7,
+    30.7
+   ],
+   "end_gap_cm": [
+    25.5,
+    25.5,
+    25.5
+   ],
+   "end_touch": 0.0,
+   "end_err_ok": 0.0,
+   "ever_ok": 0.0,
+   "err_min_mm": [
+    9.2,
+    9.2,
+    9.2
+   ],
+   "touch_frac": [
+    2.5,
+    2.5,
+    2.5
+   ],
+   "ever_away": 1.0,
+   "away_min_err_mm": [
+    9.2,
+    9.2,
+    9.2
+   ],
+   "away_ok": 0.0,
+   "away_err_mm": [
+    9.4,
+    9.4,
+    9.4
+   ],
+   "away_dx_mm": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "away_dy_mm": [
+    2.2,
+    2.2,
+    2.2
+   ],
+   "away_dz_mm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_rot_x_deg": [
+    13.7,
+    13.7,
+    13.7
+   ],
+   "away_rot_y_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_rot_z_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "end_on_hook": 1.0,
+   "end_serr_mm": [
+    7.7,
+    7.7,
+    7.7
+   ],
+   "end_serr_ok": 0.0,
+   "end_ft_back_cm": [
+    -2.4,
+    -2.4,
+    -2.4
+   ],
+   "end_ft_up_cm": [
+    -8.2,
+    -8.2,
+    -8.2
+   ],
+   "end_ft_side_cm": [
+    29.1,
+    29.1,
+    29.1
+   ],
+   "end_wrist_back_cm": [
+    -10.5,
+    -10.5,
+    -10.5
+   ],
+   "end_wrist_up_cm": [
+    -29.5,
+    -29.5,
+    -29.5
+   ]
+  },
+  "retract_how": {
+   "n": 896,
+   "ftd_cm": [
+    23.1,
+    24.3,
+    25.9
+   ],
+   "gap_cm": [
+    14.2,
+    15.6,
+    17.0
+   ],
+   "touch": 0.0,
+   "wrist_move_cm": [
+    10.4,
+    16.7,
+    19.4
+   ],
+   "t_release_s": [
+    1.5,
+    1.6,
+    1.8
+   ],
+   "err_prev_mm": [
+    5.1,
+    5.9,
+    7.2
+   ],
+   "prev_ok": 0.7901785969734192,
+   "err_max_05s_mm": [
+    5.2,
+    6.0,
+    7.4
+   ],
+   "ft_back_cm": [
+    -2.9,
+    -1.6,
+    -0.6
+   ],
+   "ft_up_cm": [
+    -13.3,
+    -12.0,
+    -10.7
+   ],
+   "ft_side_cm": [
+    -17.7,
+    20.8,
+    22.7
+   ],
+   "wrist_back_cm": [
+    -3.8,
+    -2.7,
+    -1.8
+   ],
+   "wrist_up_cm": [
+    -6.8,
+    -5.4,
+    -4.4
+   ],
+   "wrist_side_cm": [
+    -8.4,
+    15.8,
+    17.9
+   ],
+   "wrist_down_major": 0.9832589626312256
+  },
+  "criterion": "指尖到挂牌原点平均 > 20 cm，且挂牌 <= 7.5 mm（沿挂钩 -6 ~ +3 cm 都算，只量其余方向），连续保持 60 步（1.0 秒）"
+ }
+}

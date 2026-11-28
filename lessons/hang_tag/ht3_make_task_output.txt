@@ -1,0 +1,38 @@
+[写入] D:\play2perfect\isaacsimenvs\cfg\task\HangTag.yaml
+    assets.object_name                     "peg"                            -> "hang_tag"                                   环境启动时会按 problem 的登记信息覆盖这一项；写成一致只是为了读起来不糊涂
+    assets.object_urdf                     "assets/urdf/peg_in_hole/peg/peg.urdf" -> "assets/urdf/hang_tag/hang_tag/hang_tag.urdf" 环境启动时会按 problem 的登记信息覆盖这一项；写成一致只是为了读起来不糊涂
+    assets.receptive_urdf                  "assets/urdf/peg_in_hole/holes/hole_tol0p5mm/hole_tol0p5mm.urdf" -> "assets/urdf/hang_tag/hook_wall/hook_wall.urdf" 环境启动时会按 problem 的登记信息覆盖这一项；写成一致只是为了读起来不糊涂
+    assets.object_scale                    [6.25, 0.75, 0.5]                -> [3.75, 0.625, 0.5]                           环境启动时会按 problem 的登记信息覆盖这一项；写成一致只是为了读起来不糊涂
+    precise_assembly.problem               "tight_insertion"                -> "hang_tag"                                   第 2 课登记的挂牌挂钩任务
+    precise_assembly.hole_x_range          [-0.1875, 0.1875]                -> [-0.1, 0.1]                                  第 2 课布置 D：墙板左右随机 ±10 cm
+    precise_assembly.hole_y_range          [-0.1, 0.1]                      -> [-0.18, -0.16]                               第 2 课布置 D：墙板贴桌子远端，开始时手离墙约 7 cm
+    reset.reset_position_noise_y           0.1                              -> 0.05                                         第 2 课布置 D：挂牌出生 y 收窄，和墙板重叠的概率 30% -> 2%
+[写入] D:\play2perfect\isaacsimenvs\tasks\hang_tag\__init__.py
+[修改] D:\play2perfect\isaacsimenvs\tasks\__init__.py：已经有了，不重复加
+
+[检查 1] 逐项比较两个 YAML（共 115 个参数）：不同的有 8 个
+    assets.object_name                         peg                          -> hang_tag
+    assets.object_scale                        [6.25, 0.75, 0.5]            -> [3.75, 0.625, 0.5]
+    assets.object_urdf                         assets/urdf/peg_in_hole/peg/peg.urdf -> assets/urdf/hang_tag/hang_tag/hang_tag.urdf
+    assets.receptive_urdf                      assets/urdf/peg_in_hole/holes/hole_tol0p5mm/hole_tol0p5mm.urdf -> assets/urdf/hang_tag/hook_wall/hook_wall.urdf
+    precise_assembly.hole_x_range              [-0.1875, 0.1875]            -> [-0.1, 0.1]
+    precise_assembly.hole_y_range              [-0.1, 0.1]                  -> [-0.18, -0.16]
+    precise_assembly.problem                   tight_insertion              -> hang_tag
+    reset.reset_position_noise_y               0.1                          -> 0.05
+  -> 恰好就是我们改的那几行，其余参数和 PreciseAssembly 完全一样
+
+[检查 2] YAML 里写的物体信息，和第 2 课登记的 problem 是否一致（环境实际用的是后者）
+    物体名            YAML hang_tag                                             登记 hang_tag                                             一致
+    接收件 URDF       YAML assets/urdf/hang_tag/hook_wall/hook_wall.urdf        登记 assets/urdf/hang_tag/hook_wall/hook_wall.urdf        一致
+    物体 URDF        YAML D:\play2perfect\assets\urdf\hang_tag\hang_tag\hang_tag.urdf 登记 D:\play2perfect\assets\urdf\hang_tag\hang_tag\hang_tag.urdf 一致
+    尺寸观测 scale     YAML [3.75, 0.625, 0.5]                                   登记 [3.75, 0.625, 0.5]                                   一致
+
+[检查 3] 任务 id 指向的文件都存在吗
+    isaacsimenvs\tasks\precise_assembly\precise_assembly_env.py            存在
+    isaacsimenvs\tasks\precise_assembly\precise_assembly_env_cfg.py        存在
+    isaacsimenvs\cfg\task\HangTag.yaml                                     存在
+    isaacsimenvs\cfg\train\PreciseAssemblyPPO.yaml                         存在
+    isaacsimenvs\cfg\train\PreciseAssemblySAPG.yaml                        存在
+  （gym 能不能真的按 id 找到它，要在 Isaac Sim 环境里才能验证：见 ht3_smoke_test.py）
+
+完成。下一步：在 Isaac Sim 里跑起来看看（ht3_smoke_test.py），任务 id = Isaacsimenvs-HangTag-Direct-v0

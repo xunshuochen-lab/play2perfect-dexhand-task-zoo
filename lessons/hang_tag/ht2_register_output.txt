@@ -1,0 +1,27 @@
+[尺寸观测] 策略观测里的关键点盒子半边长 = scale x 0.04 x 1.5 / 2（obs_utils.py 第 289 行 + reset_utils.py 第 77–80 行）
+  只算手柄（采用）   scale [3.75  0.625 0.5  ] -> 观测盒子半边长 [11.25  1.88  1.5 ] cm
+  整个包围盒      scale [5.25 2.   0.5 ] -> 观测盒子半边长 [15.75  6.    1.5 ] cm
+  对照：判成功用的固定盒子半边长 [10.57  2.27  2.03] cm
+  Play 锤子的手柄 scale 范围：x 3.75–7.5，y 0.5–1.0，z 0.375–0.75
+
+[写入] D:\play2perfect\evaluation\problems\hang_tag\__init__.py
+
+[写入] D:\play2perfect\evaluation\problems\hang_tag\objects.py
+
+[写入] D:\play2perfect\evaluation\problems\hang_tag\problems.py
+[修改] D:\play2perfect\evaluation\problems\__init__.py：已经有了，不重复加
+
+[验证] 新开一个 Python 进程，像环境一样导入任务表：
+任务表里现在有： ['beam_assembly_step1', 'beam_assembly_step2', 'fork_insertion', 'hang_tag', 'hang_tag_hole3', 'plug_insertion', 'screwing', 'tight_insertion']
+--- hang_tag：子目标数 2
+  子目标 0: 位置 (0.0, 0.19, 0.23)  四元数 xyzw (-0.5, -0.5, -0.5, 0.5)
+  子目标 1: 位置 (0.0, 0.08, 0.22)  四元数 xyzw (-0.5, -0.5, -0.5, 0.5)
+  接收件 URDF： urdf/hang_tag/hook_wall/hook_wall.urdf 存在
+  物体 URDF： D:\play2perfect\assets\urdf\hang_tag\hang_tag\hang_tag.urdf 存在
+  尺寸观测 scale： (3.75, 0.625, 0.5)
+--- hang_tag_hole3：子目标数 2
+  子目标 0: 位置 (0.0, 0.19, 0.23)  四元数 xyzw (-0.5, -0.5, -0.5, 0.5)
+  子目标 1: 位置 (0.0, 0.08, 0.225)  四元数 xyzw (-0.5, -0.5, -0.5, 0.5)
+  接收件 URDF： urdf/hang_tag/hook_wall/hook_wall.urdf 存在
+  物体 URDF： D:\play2perfect\assets\urdf\hang_tag\hang_tag_hole3\hang_tag_hole3.urdf 存在
+  尺寸观测 scale： (3.75, 0.625, 0.5)

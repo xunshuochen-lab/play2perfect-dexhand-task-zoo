@@ -1,0 +1,138 @@
+{
+ "wall": {
+  "variant": "wall",
+  "checkpoint": "D:\\play2perfect\\outputs\\2026-11-27\\15-08-41\\0_finetune_hangtag\\nn\\last_0_finetune_hangtag_ep_250_rew_1772.3076.pth",
+  "num_envs": 1024,
+  "steps": 1397,
+  "unfinished": 0,
+  "bad_init": 72,
+  "valid": 952,
+  "lifted": 0.9863445378151261,
+  "reach_pre": 0.9222689075630253,
+  "reach_hang": 0.8077731092436975,
+  "retract": 0.0,
+  "official_success": 0.8077731092436975,
+  "official_goal_ratio": 0.8650210499763489,
+  "reasons": {
+   "timeout": 0.9831932773109243,
+   "fall": 0.01680672268907563,
+   "hand_far": 0.0,
+   "max_successes": 0.0,
+   "dropped": 0.0
+  },
+  "t_lift": [
+   1.5
+  ],
+  "t_pre": [
+   2.4
+  ],
+  "t_hang": [
+   4.7
+  ],
+  "stuck_pre": {
+   "frac": 0.06407563025210083,
+   "min_err_mm": [
+    61.0,
+    66.9,
+    123.2
+   ],
+   "pos_err_mm": [
+    19.4,
+    24.3,
+    57.8
+   ],
+   "ang_err_deg": [
+    145.9,
+    152.7,
+    161.3
+   ],
+   "flipped": 0.26229506731033325,
+   "within_30mm": 0.0
+  },
+  "stuck_hang": {
+   "frac": 0.11449579831932773,
+   "min_err_mm": [
+    28.8,
+    51.3,
+    58.4
+   ],
+   "dx_mm": [
+    -1.8,
+    2.7,
+    11.8
+   ],
+   "dy_mm": [
+    4.0,
+    10.3,
+    21.3
+   ],
+   "dz_mm": [
+    -4.3,
+    3.8,
+    11.9
+   ],
+   "ang_err_deg": [
+    11.3,
+    20.9,
+    28.7
+   ],
+   "rot_x_deg": [
+    2.1,
+    7.5,
+    20.5
+   ],
+   "rot_y_deg": [
+    1.7,
+    4.7,
+    13.9
+   ],
+   "rot_z_deg": [
+    1.6,
+    6.9,
+    19.2
+   ]
+  },
+  "hang_stage": {
+   "last": {
+    "under": 0.09174311926605505,
+    "threaded": 0.24770642201834864,
+    "front": 0.10091743119266056,
+    "above": 0.03669724770642202,
+    "other": 0.5229357798165137
+   },
+   "ever_under": 0.05922551252847381,
+   "n_ever_under": 52,
+   "recovered": 0.21153846153846154,
+   "under_s": [
+    2.2,
+    2.7,
+    4.1
+   ]
+  },
+  "retract_phase": {
+   "n": 769,
+   "steps": [
+    10.0,
+    10.0,
+    10.0
+   ],
+   "mean_err_mm": [
+    9.3,
+    12.3,
+    16.4
+   ],
+   "frac_within_ret": [
+    0.0,
+    6.0,
+    28.5
+   ],
+   "frac_within_ins": [
+    52.1,
+    82.2,
+    96.7
+   ],
+   "never_within_ret": 0.3302990794181824
+  },
+  "hang_no_retract": 0.8077731092436975
+ }
+}

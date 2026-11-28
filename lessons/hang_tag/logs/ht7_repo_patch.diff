@@ -1,0 +1,48 @@
+﻿diff --git a/isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py b/isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py
+index ae24b4a..153e84c 100644
+--- a/isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py
++++ b/isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py
+@@ -721,11 +721,17 @@ class PreciseAssemblyEnv(PlayEnv):
+         self.extras["mean_rg_prev_ep_successes"] = mean_rg_eps
+ 
+         if pih_cfg.enable_retract:
+-            object_at_goal = (
+-                self._keypoints_max_dist
+-                <= pih_cfg.retract_success_tolerance * self.cfg.reward.keypoint_scale
+-            ).float()
++            retract_tol = pih_cfg.retract_success_tolerance * self.cfg.reward.keypoint_scale
++            if pih_cfg.retract_reward_gate_soft > 0:  # local patch, see precise_assembly_env_cfg.py
++                object_at_goal = torch.exp(
++                    -(self._keypoints_max_dist - retract_tol).clamp(min=0)
++                    / pih_cfg.retract_reward_gate_soft
++                )
++            else:
++                object_at_goal = (self._keypoints_max_dist <= retract_tol).float()
+             mean_fingertip_dist = self._curr_fingertip_distances.mean(dim=-1)
++            if pih_cfg.retract_reward_max_dist > 0:  # local patch, see precise_assembly_env_cfg.py
++                mean_fingertip_dist = mean_fingertip_dist.clamp(max=pih_cfg.retract_reward_max_dist)
+             retract_rew = (
+                 mean_fingertip_dist * pih_cfg.retract_reward_scale * object_at_goal
+                 + self._just_retracted.float() * self.retract_success_bonus
+diff --git a/isaacsimenvs/tasks/precise_assembly/precise_assembly_env_cfg.py b/isaacsimenvs/tasks/precise_assembly/precise_assembly_env_cfg.py
+index 2770f45..f2fabb3 100644
+--- a/isaacsimenvs/tasks/precise_assembly/precise_assembly_env_cfg.py
++++ b/isaacsimenvs/tasks/precise_assembly/precise_assembly_env_cfg.py
+@@ -65,6 +65,17 @@ class PreciseAssemblyCfg:
+     retract_distance_threshold: float = 0.1
+     retract_success_bonus: float = 1000.0
+     retract_success_tolerance: float = 0.005
++    # Local patch (hang_tag lesson 7): gate of the retract shaping reward.
++    # 0 = original hard gate (object within retract_success_tolerance).
++    # > 0 = soft gate exp(-excess / value), excess = how far (m) the object is
++    # beyond that tolerance. Only the shaping reward changes, not the success test.
++    retract_reward_gate_soft: float = 0.0
++    # Local patch (hang_tag lesson 7, round 2): cap (m) on the fingertip distance
++    # used by the retract shaping reward. 0 = no cap (original). Without a cap,
++    # an episode whose object sits just outside the tolerance can never trigger
++    # retract success, so the hand may move arbitrarily far and keep collecting
++    # shaping reward (seen in round 1: hand ~1.5 m away, ~57 reward/step).
++    retract_reward_max_dist: float = 0.0
+ 
+     # When True, the lift_rew / lift_bonus terms apply to insertion-only envs
+     # (not only random-goal envs). Used by dense-trajectory experiments where

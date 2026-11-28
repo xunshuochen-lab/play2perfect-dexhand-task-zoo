@@ -1,0 +1,56 @@
+[ht5] 训练目录：D:\play2perfect\outputs\2026-11-28\15-21-49；任务 hang_tag_hole3
+[ht5] 要评估的存档：ep125，ep500，ep1125，ep2000，best
+[ht5] 撤离判据：指尖到挂牌原点平均 > 12 cm（所有列都用这个判据评）
+[ht5] 第 8 课判据：--slide --back --hold 1
+[ht5] base_r12_slide_back_hold1：之前评过了，直接读 ht4_results_hang_tag_hole3_base_r12_slide_back_hold1.json
+[ht5] l7r2_ep3000_r12_slide_back_hold1：之前评过了，直接读 ht4_results_hang_tag_hole3_l7r2_ep3000_r12_slide_back_hold1.json
+[ht5] l8_ep125_r12_slide_back_hold1：之前评过了，直接读 ht4_results_hang_tag_hole3_l8_ep125_r12_slide_back_hold1.json
+[ht5] 评估 l8_ep500_r12_slide_back_hold1：D:\play2perfect\outputs\2026-11-28\15-21-49\0_finetune_hangtag_l8\nn\last_0_finetune_hangtag_l8_ep_500_rew_6490.6465.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-28\15-21-49\0_finetune_hangtag_l8\nn\last_0_finetune_hangtag_l8_ep_500_rew_6490.6465.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_l8_ep500_r12_slide_back_hold1.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 评估完成：1225 步，用时 48 s
+[ht5] 评估 l8_ep1125_r12_slide_back_hold1：D:\play2perfect\outputs\2026-11-28\15-21-49\0_finetune_hangtag_l8\nn\last_0_finetune_hangtag_l8_ep_1125_rew_6682.0957.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-28\15-21-49\0_finetune_hangtag_l8\nn\last_0_finetune_hangtag_l8_ep_1125_rew_6682.0957.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_l8_ep1125_r12_slide_back_hold1.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 评估完成：1071 步，用时 67 s
+[ht5] 评估 l8_ep2000_r12_slide_back_hold1：D:\play2perfect\outputs\2026-11-28\15-21-49\0_finetune_hangtag_l8\nn\last_0_finetune_hangtag_l8_ep_2000_rew__6692.4253_.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-28\15-21-49\0_finetune_hangtag_l8\nn\last_0_finetune_hangtag_l8_ep_2000_rew__6692.4253_.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_l8_ep2000_r12_slide_back_hold1.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 评估完成：1129 步，用时 63 s
+[ht5] 评估 l8_best_r12_slide_back_hold1：D:\play2perfect\outputs\2026-11-28\15-21-49\0_finetune_hangtag_l8\nn\0_finetune_hangtag_l8.pth
+   [ht4] 策略：D:\play2perfect\outputs\2026-11-28\15-21-49\0_finetune_hangtag_l8\nn\0_finetune_hangtag_l8.pth
+   [ht4] ===== 真墙（wall）：1024 个回合，日志 D:\robot_twin\play2perfect_lessons\hang_tag\logs\ht4_wall_hang_tag_hole3_l8_best_r12_slide_back_hold1.log =====
+   [ht4] 任务 hang_tag_hole3：孔 3 x 3 cm
+   [ht4] 评估完成：928 步，用时 48 s
+
+================================================================================================================================
+                                     基线（不微调）   l7r2_ep3000      l8_ep125      l8_ep500     l8_ep1125     l8_ep2000       l8_best
+--------------------------------------------------------------------------------------------------------------------------------
+有效回合                                     942           944           953           956           943           940           942
+1. 举起来                                 98.5%         97.9%         98.5%         97.4%         98.4%         98.1%         97.8%
+2. 到预挂位                                91.9%         96.3%         97.0%         94.7%         96.5%         95.9%         95.8%
+3. 到挂好位                                55.0%         95.1%         95.0%         93.8%         93.5%         91.9%         93.8%
+4. 松手撤离                                 0.2%          0.0%         92.3%         91.7%         91.7%         90.9%         92.8%
+挂上了、没撤离成功                              54.8%         95.1%          2.6%          2.1%          1.8%          1.1%          1.1%
+  其中手一直没撤够                             52.8%          0.0%          0.0%          0.0%          0.0%          0.0%          0.0%
+  其中手撤够了、挂牌已偏                           2.0%         95.1%          2.6%          2.1%          1.8%          1.1%          1.1%
+没挂上，最后停在挂钩下面                            6.5%          0.0%          0.1%          0.0%          0.1%          0.1%          0.0%
+没挂上，已穿进但差一点                             3.8%          0.5%          0.7%          0.6%          2.1%          3.7%          1.2%
+钻到挂钩下面后又挂上了                            13.8%         42.9%          0.0%          0.0%          0.0%         66.7%         33.3%
+用时：到挂好位 (s)                              6.7           3.3           3.8           3.3           3.2           3.2           3.3
+撤离阶段平均误差 (mm)                             14             6             8             9             9             8             9
+  <= 7.5 mm 时间占比 (%)                      10            94            77            12             6             5             2
+掉地上结束                                   2.1%          1.0%          0.7%          1.4%          0.6%          1.0%          1.0%
+撤离时指尖到挂牌原点 (cm)                         17.1             -          27.1          32.0          33.4          40.9          35.9
+撤离时手离挂牌 (cm，连杆原点)                       10.4             -          22.7          23.4          24.2          27.7          26.3
+撤离时手腕挪开 (cm)                             9.2             -          28.5          28.4          28.9          30.4          31.6
+撤离成功前一步挂牌误差 (mm)                        45.7             -           6.2           7.6           8.3           8.1           8.4
+撤离时指尖在挂牌往后 (cm)                         14.1             -          15.6          19.1          21.3          26.0          24.4
+撤离时指尖在挂牌往上 (cm)                          8.9             -           0.5          13.3          16.6          22.4          18.3
+撤离时手腕往下挪比往后多                            0.0%             -         32.8%          0.0%          0.0%          0.0%          0.2%
+没成功的：最后还挂在钩上                           54.5%         95.1%          2.6%          2.1%          1.8%          1.1%          1.1%
+================================================================================================================================
+提醒：1024 个回合的评估，两次成功率相差不到约 4.5 个百分点，可能只是运气（第 4 课练习 1）。

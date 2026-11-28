@@ -1,0 +1,17 @@
+- env.precise_assembly.problem=hang_tag_hole3
+- env.precise_assembly.retract_distance_threshold=0.12
+- env.precise_assembly.retract_reward_scale=50.0
+- env.precise_assembly.retract_reward_gate_soft=0.005
+- env.precise_assembly.retract_reward_max_dist=0.12
+- env.precise_assembly.retract_axis=y
+- env.precise_assembly.retract_slide_min=-0.06
+- env.precise_assembly.retract_slide_max=0.03
+- env.precise_assembly.retract_back_along_axis=True
+- env.precise_assembly.retract_hold_steps=60
+- env.scene.num_envs=3072
+- agent.params.config.expl_coef_block_size=512
+- agent.params.config.minibatch_size=24576
+- agent.params.config.central_value_config.minibatch_size=24576
+- agent.params.config.save_frequency=125
+- agent.params.config.max_epochs=2000
+- agent.params.config.name=0_finetune_hangtag_l8
