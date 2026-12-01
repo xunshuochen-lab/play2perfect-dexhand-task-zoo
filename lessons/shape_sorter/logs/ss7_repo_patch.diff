@@ -1,0 +1,20 @@
+diff --git a/rl_games/rl_games/common/player.py b/rl_games/rl_games/common/player.py
+index 8316298..c50e8d3 100644
+--- a/rl_games/rl_games/common/player.py
++++ b/rl_games/rl_games/common/player.py
+@@ -91,6 +91,15 @@ class BasePlayer(object):
+         if self.expl_type != 'none':
+             if self.expl_type.startswith('mixed_expl'):
+                 embedding_genvec = torch.linspace(50.0, 0.0, self.env.num_envs).to(self.device_name)
++                # Local patch (shape_sorter lesson 7): player.sapg_block = k gives every env the id of SAPG block k
++                # (0..5; 5 or -1 = the leader, id 0.0). Unset = original behaviour: ids spread over linspace(50, 0,
++                # num_envs), and any id that is not exactly 50/40/30/20/10/0 falls back to block 0 (id 50) in
++                # network_builder's extra_param lookup, so almost all envs act as the most exploratory follower.
++                sapg_block = self.player_config.get('sapg_block', None)
++                if sapg_block is not None:
++                    block_id = float(torch.linspace(50.0, 0.0, 6)[int(sapg_block)])  # same hard-coded 6 blocks as algos_torch/players.py
++                    embedding_genvec = torch.full_like(embedding_genvec, block_id)
++                    print(f"[sapg_block] all {self.env.num_envs} envs use SAPG block {int(sapg_block)} (id {block_id:.1f})", flush=True)
+                 if 'disjoint' in self.expl_type or 'learn_param' in self.expl_type:
+                     self.intr_reward_coef_embd = embedding_genvec.reshape(-1,1)
+                 else:

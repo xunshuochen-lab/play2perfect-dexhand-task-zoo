@@ -1,0 +1,37 @@
+===== 方柱 square_peg =====
+  12 x 3 x 3 cm，密度 400，质量 43.2 g；尺寸观测 scale = 尺寸 / 4 cm = (3.0, 0.75, 0.75)
+  已写入 D:\play2perfect\assets\urdf\shape_sorter\square_peg\square_peg.urdf（3 个 visual，1 个 collision）
+
+===== 孔座 hole_plaque =====
+  正面 10 x 10 cm，总厚 6 cm（背板 1 cm + 孔深 5 cm），盲孔，孔的轴线沿 +x
+  方孔 33 x 33 mm，方柱 30 mm，每边间隙 1.5 mm（tight_insertion 是 0.5 mm）
+  已写入 D:\play2perfect\assets\urdf\shape_sorter\hole_plaque\hole_plaque.urdf（5 个 visual，5 个 collision）
+
+===== 桌子 + 三面墙 table_three_walls =====
+  桌板 47.5 x 40 x 30 cm（和仓库 table_narrow.urdf 一样），原点在桌板中心
+  后墙内侧面 y = -0.25，侧墙内侧面 x = ±0.35（间距 70 cm），墙厚 3 cm，墙顶离桌面 60 cm
+  已写入 D:\play2perfect\assets\urdf\shape_sorter\table_three_walls\table_three_walls.urdf（4 个 visual，4 个 collision）
+
+[对得多准才插得进去]（每边间隙 -> 绕长轴最多歪 / 插到底最多偏斜）
+  0.5 mm -> ± 1.9° /  1.2°
+  1.0 mm -> ± 4.0° /  2.3°
+  1.5 mm -> ± 6.1° /  3.5°   <- 采用
+  2.0 mm -> ± 8.3° /  4.7°
+  3.0 mm -> ±13.1° /  7.2°
+  孔深 5 cm；插到一半（2.5 cm）时最多偏斜 7.5°
+
+[插好位]（孔座坐标系）
+  方柱中心在孔座背面外 7.0 cm；一端顶在背板上，露在孔座外 7 cm 给手拿
+
+[孔座可以出现的地方]（桌面中心坐标系；第 2 课的补丁每回合从这里抽）
+  后墙：孔座正面 y = -0.19，沿墙 x ∈ [-0.15, +0.15] m，孔中心离桌面 22–42 cm，孔座 yaw 90°
+  x- 侧墙：孔座正面 x = -0.29，沿墙 y ∈ [-0.05, +0.15] m，孔中心离桌面 22–42 cm，孔座 yaw 0°
+  x+ 侧墙：孔座正面 x = +0.29，沿墙 y ∈ [-0.05, +0.15] m，孔中心离桌面 22–42 cm，孔座 yaw 180°
+
+[和 Play 的'橡皮擦'分布对比]
+  长 x     0.120   Play 范围 [0.070, 0.150]   在范围内
+  宽 y     0.030   Play 范围 [0.020, 0.070]   在范围内
+  厚 z     0.030   Play 范围 [0.020, 0.070]   在范围内
+  密度    400.000   Play 范围 [300.000, 600.000]   在范围内
+
+完成。URDF 在 D:\play2perfect\assets\urdf\shape_sorter

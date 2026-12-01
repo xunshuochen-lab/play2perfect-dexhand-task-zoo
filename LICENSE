@@ -22,7 +22,8 @@ SOFTWARE.
 
 ---
 
-Files under play2perfect_overlay/, patches/, reference/ and configs/ are additions to,
+Files under play2perfect_overlay/, patches/, reference/, hang_tag/configs/ and
+shape_sorter/configs/ are additions to,
 modifications or copies of, or generated from the Play2Perfect code base and remain
 subject to its MIT license as well
 (Copyright (c) 2026 Kushal Kedia). See THIRD_PARTY_NOTICES.md.

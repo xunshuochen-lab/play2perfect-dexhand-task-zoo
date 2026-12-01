@@ -3,9 +3,9 @@
 This project is a finetuning task built on top of the open-source projects below. It does **not**
 redistribute their code, robot models or checkpoints; you get those from the original sources.
 The files in `play2perfect_overlay/` and `patches/` add to or modify Play2Perfect files;
-`reference/` holds two Play2Perfect files with this project's patch applied; `configs/` holds
-the training configurations Hydra resolved from Play2Perfect's configs plus this project's
-`HangTag.yaml`. The Play2Perfect license applies to all of them as well.
+`reference/` holds three Play2Perfect files with this project's patches applied;
+`hang_tag/configs/` and `shape_sorter/configs/` hold the training configurations Hydra resolved
+from Play2Perfect's configs plus this project's `HangTag.yaml` / `ShapeSorter.yaml`. The Play2Perfect license applies to all of them as well.
 
 ## Play2Perfect (MIT)
 

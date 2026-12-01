@@ -1,0 +1,11 @@
+- env.precise_assembly.problem=shape_sorter_square_ch8
+- env.domain_randomization.object_state_xyz_noise_std=0.002
+- env.domain_randomization.object_state_rotation_noise_degrees=2.0
+- env.precise_assembly.goal_xy_obs_noise=0.0
+- env.scene.num_envs=3072
+- agent.params.config.expl_coef_block_size=512
+- agent.params.config.minibatch_size=24576
+- agent.params.config.central_value_config.minibatch_size=24576
+- agent.params.config.save_frequency=125
+- agent.params.config.max_epochs=1500
+- agent.params.config.name=0_finetune_shapesorter_ch8_r2

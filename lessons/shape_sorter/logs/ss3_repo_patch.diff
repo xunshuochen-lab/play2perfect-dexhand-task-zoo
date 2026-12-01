@@ -1,0 +1,496 @@
+diff --git a/evaluation/problems/__init__.py b/evaluation/problems/__init__.py
+index 00c71ff..8678161 100644
+--- a/evaluation/problems/__init__.py
++++ b/evaluation/problems/__init__.py
+@@ -190,3 +190,11 @@ def default_insertion_success_tolerance(problem_name: str) -> float:
+     """The problem's own insertion tolerance, or the global default."""
+     tol = PROBLEM_REGISTRY[problem_name].insertion_success_tolerance
+     return DEFAULT_INSERTION_SUCCESS_TOLERANCE if tol is None else float(tol)
++
++
++# [hang_tag 课程] 用户自定义的挂牌挂钩任务。必须放在上面"只保留发布任务"的过滤之后，
++# 否则 PROBLEM_REGISTRY.clear() 会把它清掉。
++from . import hang_tag  # noqa: E402, F401
++
++# [shape_sorter 课程] 用户自定义的方柱插墙任务。和 hang_tag 一样，必须放在上面"只保留发布任务"的过滤之后。
++from . import shape_sorter  # noqa: E402, F401
+diff --git a/isaacsimenvs/tasks/__init__.py b/isaacsimenvs/tasks/__init__.py
+index b536e8c..b21ed96 100644
+--- a/isaacsimenvs/tasks/__init__.py
++++ b/isaacsimenvs/tasks/__init__.py
+@@ -7,5 +7,7 @@ to expose all task ids to ``gym.make`` / ``gym.spec``.
+ 
+ from . import play              # gym.register("Isaacsimenvs-Play-Direct-v0", ...)
+ from . import precise_assembly  # gym.register("Isaacsimenvs-PreciseAssembly-Direct-v0", ...)
++from . import shape_sorter      # [shape_sorter 课程] gym.register("Isaacsimenvs-ShapeSorter-Direct-v0", ...)
++from . import hang_tag          # [hang_tag 课程] gym.register("Isaacsimenvs-HangTag-Direct-v0", ...)
+ 
+ __all__ = ["play", "precise_assembly"]
+diff --git a/isaacsimenvs/tasks/play/utils/generate_objects.py b/isaacsimenvs/tasks/play/utils/generate_objects.py
+index a0450f6..3d1232a 100644
+--- a/isaacsimenvs/tasks/play/utils/generate_objects.py
++++ b/isaacsimenvs/tasks/play/utils/generate_objects.py
+@@ -12,6 +12,7 @@ mirrors legacy `env.py:_handle_head_primitives`: per-type sampling with
+ 
+ from __future__ import annotations
+ 
++import hashlib
+ import math
+ import os
+ from pathlib import Path
+@@ -368,6 +369,13 @@ def generate_handle_head_urdfs(
+                 .replace(".", "-")
+                 + ".urdf"
+             )
++            # [Windows patch] The long name above (~170 chars) is used for a directory AND a
++            # file inside it during URDF->USD conversion, which exceeds Windows' 260-char
++            # MAX_PATH. The name is only an identifier (nothing parses it), so on Windows we
++            # keep index + type and replace the float parameters with a short hash.
++            if os.name == "nt":
++                digest = hashlib.md5(fname.encode()).hexdigest()[:10]
++                fname = f"{idx:03d}_{dist.type}_{digest}.urdf"
+             urdf_path = out_dir / fname
+             generate_handle_head_urdf(
+                 path=urdf_path,
+diff --git a/isaacsimenvs/tasks/play/utils/scene_utils.py b/isaacsimenvs/tasks/play/utils/scene_utils.py
+index a608b4f..e2c1e3f 100644
+--- a/isaacsimenvs/tasks/play/utils/scene_utils.py
++++ b/isaacsimenvs/tasks/play/utils/scene_utils.py
+@@ -1205,10 +1205,14 @@ def _apply_urdf_sdf_collision_markers(
+ 
+ 
+ def _urdf_box_size(urdf_path) -> tuple[float, float, float]:
+-    """The table's collision ``<box size>`` (the single-box table URDFs)."""
++    """The table's collision ``<box size>`` (the single-box table URDFs).
++
++    Local patch (shape_sorter lesson 2): a table URDF may carry extra collision boxes after the
++    slab (e.g. walls); the first box is taken as the table slab. Single-box tables are unchanged.
++    """
+     boxes = ET.parse(urdf_path).getroot().findall("link/collision/geometry/box")
+-    if len(boxes) != 1:
+-        raise ValueError(f"{urdf_path}: expected one collision box, got {len(boxes)}")
++    if not boxes:
++        raise ValueError(f"{urdf_path}: expected at least one collision box, got 0")
+     return tuple(float(v) for v in boxes[0].get("size").split())
+ 
+ 
+@@ -1588,26 +1592,10 @@ def setup_scene(env) -> None:
+     bake_root = Path(env._tmp_asset_dir) / "baked_usd"
+     usd_work_dir.mkdir(parents=True, exist_ok=True)
+ 
+-    object_raw_usds = [
+-        _convert_urdf_to_usd(
+-            str(urdf), usd_work_dir, fix_base=False, replace_cylinders_with_capsules=True,
+-        )
+-        for urdf in urdf_paths
+-    ]
+-    object_usd_paths = [
+-        _bake_usd(usd, bake_root, "object", props=dict(
+-            kinematic_enabled=False, disable_gravity=False,
+-            max_depenetration_velocity=1000.0, articulation_enabled=False,
+-        ))
+-        for usd in object_raw_usds
+-    ]
+-    goalviz_usd_paths = [
+-        _bake_usd(usd, bake_root, "goalviz", props=dict(
+-            kinematic_enabled=True, disable_gravity=True, articulation_enabled=False,
+-        ), collision_enabled=False)
+-        for usd in object_raw_usds
+-    ]
+-
++    # LOCAL PATCH (Windows hang workaround): convert the robot BEFORE the
++    # objects, same order as precise_assembly/scene_utils.py. Twice the URDF
++    # importer hung forever while exporting a robot mesh when the robot came
++    # after all procedural objects had been converted and baked.
+     # Self-collision is per registered task (cfg.robot_self_collision): on, it is SimToolReal's
+     # Isaac Gym setup -- everything collides except the spec's filtered pairs.
+     self_collision = bool(getattr(env.cfg, "robot_self_collision", False))
+@@ -1628,6 +1616,27 @@ def setup_scene(env) -> None:
+         ),
+         apply_physx_articulation=True,
+     )
++
++    object_raw_usds = [
++        _convert_urdf_to_usd(
++            str(urdf), usd_work_dir, fix_base=False, replace_cylinders_with_capsules=True,
++        )
++        for urdf in urdf_paths
++    ]
++    object_usd_paths = [
++        _bake_usd(usd, bake_root, "object", props=dict(
++            kinematic_enabled=False, disable_gravity=False,
++            max_depenetration_velocity=1000.0, articulation_enabled=False,
++        ))
++        for usd in object_raw_usds
++    ]
++    goalviz_usd_paths = [
++        _bake_usd(usd, bake_root, "goalviz", props=dict(
++            kinematic_enabled=True, disable_gravity=True, articulation_enabled=False,
++        ), collision_enabled=False)
++        for usd in object_raw_usds
++    ]
++
+     # Table USD(s). When table_scale_range_x/y are non-trivial and
+     # table_scale_num_variants > 1, pre-bake N scaled URDF variants and pass
+     # them as a list to RigidObject — Isaac Lab's MultiUsdFileCfg cycles
+diff --git a/isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py b/isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py
+index ae24b4a..dd945d9 100644
+--- a/isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py
++++ b/isaacsimenvs/tasks/precise_assembly/precise_assembly_env.py
+@@ -19,6 +19,7 @@ from isaacsimenvs.tasks.play.utils.goal_sampling import (
+ from isaacsimenvs.tasks.play.utils.logging_utils import log_step_metrics
+ from isaacsimenvs.tasks.play.utils.obs_utils import (
+     OBS_FIELD_SIZES,
++    _keypoints_world,  # local patch (hang_tag lesson 8)
+     build_observations,
+     compute_intermediate_values,
+ )
+@@ -123,6 +124,8 @@ class PreciseAssemblyEnv(PlayEnv):
+             self.num_envs, 4, dtype=torch.float32, device=self.device
+         )
+         self.hole_quat_wxyz[:, 0] = 1.0  # identity default
++        # local patch (shape_sorter lesson 2): which hole_slots entry each env got (-1 = slots unused)
++        self.hole_slot = torch.full((self.num_envs,), -1, dtype=torch.long, device=self.device)
+         self.is_random_goal_env = torch.zeros(
+             self.num_envs, dtype=torch.bool, device=self.device
+         )
+@@ -176,6 +179,20 @@ class PreciseAssemblyEnv(PlayEnv):
+         self.retract_succeeded = torch.zeros_like(self.retract_phase)
+         self._just_entered_retract = torch.zeros_like(self.retract_phase)
+         self._just_retracted = torch.zeros_like(self.retract_phase)
++        # local patch (hang_tag lesson 8): steps in a row the retract condition has held
++        self._retract_hold = torch.zeros(self.num_envs, dtype=torch.long, device=self.device)
++        # local patch (shape_sorter lesson 3): symmetric goal set, see goal_symmetries in the cfg
++        self._goal_sym_quats = None
++        if len(pih_cfg.goal_symmetries) > 0:
++            sym = torch.as_tensor(pih_cfg.goal_symmetries, dtype=torch.float32, device=self.device)
++            sym = sym / sym.norm(dim=-1, keepdim=True)
++            if not bool((sym[:, 0].abs() > 1.0 - 1e-6).any()):  # identity must be a member
++                sym = torch.cat([torch.tensor([[1.0, 0.0, 0.0, 0.0]], device=self.device), sym])
++            self._goal_sym_quats = sym  # (S, 4) wxyz
++            self._goal_base_quat = torch.zeros(self.num_envs, 4, device=self.device)
++            self._goal_base_quat[:, 0] = 1.0
++            self._goal_sym_idx = torch.zeros(self.num_envs, dtype=torch.long, device=self.device)
++            self._goal_sym_switch_rate = torch.zeros((), device=self.device)
+ 
+         self.goal_pos_obs_noise = torch.zeros(
+             self.num_envs, 3, dtype=torch.float32, device=self.device
+@@ -342,13 +359,33 @@ class PreciseAssemblyEnv(PlayEnv):
+             hole_y_min, hole_y_max
+         )
+         self.hole_pos[env_ids, 2] = table_top_z + self._pih_hole_z_offset
++        slot_yaw = None
++        if len(pih_cfg.hole_slots) > 0:  # local patch (shape_sorter lesson 2), see precise_assembly_env_cfg.py
++            slots = torch.as_tensor(pih_cfg.hole_slots, dtype=torch.float32, device=self.device)  # (S, 7)
++            k = torch.randint(slots.shape[0], (n,), device=self.device)
++            lo, hi = slots[k][:, 0:6:2], slots[k][:, 1:6:2]
++            u = lo + (hi - lo) * torch.rand(n, 3, device=self.device)
++            self.hole_pos[env_ids, 0] = table_x + u[:, 0]
++            self.hole_pos[env_ids, 1] = table_y + u[:, 1]
++            self.hole_pos[env_ids, 2] = table_top_z + u[:, 2]
++            self.hole_slot[env_ids] = k
++            slot_yaw = slots[k][:, 6] * (math.pi / 180.0)
+         if is_random_goal.any():
+             rg_ids = env_ids[is_random_goal]
+             self.hole_pos[rg_ids, 0:2] = 0.0
+             self.hole_pos[rg_ids, 2] = -1.0
+ 
+         yaw_range_deg = float(pih_cfg.hole_yaw_range_deg)
+-        if yaw_range_deg > 0.0:
++        if slot_yaw is not None:  # local patch (shape_sorter lesson 2): the slot's yaw (+ optional jitter)
++            if yaw_range_deg > 0.0:
++                slot_yaw = slot_yaw + (
++                    torch.rand(n, device=self.device) * 2.0 - 1.0
++                ) * yaw_range_deg * (math.pi / 180.0)
++            z_axis = torch.tensor(
++                [0.0, 0.0, 1.0], device=self.device, dtype=torch.float32
++            ).expand(n, -1)
++            hole_quat = quat_from_angle_axis(slot_yaw, z_axis)
++        elif yaw_range_deg > 0.0:
+             yaw = (
+                 torch.rand(n, device=self.device) * 2.0 - 1.0
+             ) * yaw_range_deg * (math.pi / 180.0)
+@@ -388,6 +425,7 @@ class PreciseAssemblyEnv(PlayEnv):
+         self.retract_succeeded[env_ids] = False
+         self._just_entered_retract[env_ids] = False
+         self._just_retracted[env_ids] = False
++        self._retract_hold[env_ids] = 0  # local patch (hang_tag lesson 8)
+ 
+         # Build the per-env world-frame prelude (lift_in_place, over_hole) for
+         # insertion-only envs when goal_mode=transportPreInsertFinal. Both
+@@ -418,6 +456,8 @@ class PreciseAssemblyEnv(PlayEnv):
+ 
+         self._clear_goal_trackers(env_ids)
+         self._write_goal_pose(env_ids, is_first_goal=True)
++        if self._goal_sym_quats is not None:  # local patch (shape_sorter lesson 3): free pick at the start
++            self._update_symmetric_goal(env_ids, free=True)
+ 
+     def _write_goal_pose(self, env_ids: torch.Tensor, is_first_goal: bool = False) -> None:
+         n = env_ids.numel()
+@@ -515,11 +555,54 @@ class PreciseAssemblyEnv(PlayEnv):
+                 )
+ 
+         pose = torch.cat([pos_local + env_origins, quat], dim=-1)
++        if self._goal_sym_quats is not None:  # local patch (shape_sorter lesson 3): keep the chosen member
++            self._goal_base_quat[env_ids] = quat
++            pose[:, 3:7] = quat_mul(quat, self._goal_sym_quats[self._goal_sym_idx[env_ids]])
+         self.goal_viz.write_root_pose_to_sim(pose, env_ids=env_ids)
+         self.goal_viz.write_root_velocity_to_sim(
+             torch.zeros(n, 6, device=self.device), env_ids=env_ids
+         )
+ 
++    def _update_symmetric_goal(self, env_ids: torch.Tensor | None, free: bool) -> None:
++        """Local patch (shape_sorter lesson 3): move goal_viz to the member of the goal set
++        {base * g} with the smallest rotation angle to the object's orientation. Not the keypoint
++        error: Play's 4 keypoints are coplanar, so a 180 deg turn about the in-plane diagonal
++        scores only 2c = 40.6 mm, less than a 90 deg roll (43.1 mm), and the keypoint-nearest
++        member can be 180 deg away (measured in Isaac). Near success (keypoint error <= tolerance)
++        both pick the same member, and the reward is always measured to the chosen member.
++        free=False: switch only if the best member is closer by goal_symmetry_switch_margin_deg.
++        The closest-so-far trackers are deliberately NOT cleared on a switch: clearing would let
++        the policy farm the keypoint reward by rocking across a tie; without it the episode's
++        keypoint reward stays bounded by the starting error."""
++        if env_ids is None:
++            env_ids = torch.arange(self.num_envs, device=self.device)
++        n, sym = env_ids.numel(), self._goal_sym_quats
++        s = sym.shape[0]
++        cand = quat_mul(
++            self._goal_base_quat[env_ids].repeat_interleave(s, 0), sym.repeat(n, 1)
++        ).view(n, s, 4)
++        dot = (cand * self.object.data.root_quat_w[env_ids].unsqueeze(1)).sum(-1).abs()
++        ang = torch.rad2deg(2.0 * torch.acos(dot.clamp(max=1.0)))  # (n, S) rotation angle, deg
++        best = ang.argmin(dim=-1)
++        cur = self._goal_sym_idx[env_ids]
++        if free:
++            new = best
++            write = torch.ones_like(best, dtype=torch.bool)
++        else:
++            gain = ang.gather(1, cur.unsqueeze(1)) - ang.gather(1, best.unsqueeze(1))
++            switch = gain.squeeze(1) > self.cfg.precise_assembly.goal_symmetry_switch_margin_deg
++            new = torch.where(switch, best, cur)
++            write = new != cur
++            self._goal_sym_switch_rate = write.float().mean()
++        self._goal_sym_idx[env_ids] = new
++        rows = write.nonzero(as_tuple=False).squeeze(-1)
++        if rows.numel() > 0:
++            goal_pos = self.goal_viz.data.root_pos_w[env_ids]
++            quat = cand[rows, new[rows]]
++            self.goal_viz.write_root_pose_to_sim(
++                torch.cat([goal_pos[rows], quat], dim=-1), env_ids=env_ids[rows]
++            )
++
+     def _clear_goal_trackers(self, env_ids: torch.Tensor) -> None:
+         self._closest_keypoint_max_dist[env_ids] = -1.0
+         self._closest_fingertip_dist[env_ids] = -1.0
+@@ -593,8 +676,51 @@ class PreciseAssemblyEnv(PlayEnv):
+         """
+         return ~self.retract_phase
+ 
++    # ---- Local patch (hang_tag lesson 8), see the retract_* fields in precise_assembly_env_cfg.py ----
++    def _retract_axis_w(self) -> torch.Tensor | None:
++        """World-frame unit vector of cfg.retract_axis in the hole (fixture) frame; None = off."""
++        name = self.cfg.precise_assembly.retract_axis
++        if not name:
++            return None
++        local = torch.zeros(self.num_envs, 3, device=self.device)
++        local[:, "xyz".index(name[-1])] = -1.0 if name.startswith("-") else 1.0
++        return quat_apply(self.hole_quat_wxyz, local)
++
++    def _retract_object_err(self, axis_w: torch.Tensor | None) -> torch.Tensor:
++        """Keypoint error used by the retract check. With an axis and a slide range, the goal is
++        shifted along the axis by the object's own offset (clamped to the range), so the
++        object's position along the axis inside the range does not count."""
++        pih_cfg = self.cfg.precise_assembly
++        if axis_w is None or pih_cfg.retract_slide_max <= pih_cfg.retract_slide_min:
++            return self._keypoints_max_dist
++        obj_pos, goal_pos = self.object.data.root_pos_w, self.goal_viz.data.root_pos_w
++        slide = ((obj_pos - goal_pos) * axis_w).sum(-1).clamp(
++            pih_cfg.retract_slide_min, pih_cfg.retract_slide_max
++        )
++        kp = (
++            self._keypoint_offsets_fixed
++            if self.cfg.reward.fixed_size_keypoint_reward
++            else self._keypoint_offsets
++        )
++        obj_kp = _keypoints_world(obj_pos, self.object.data.root_quat_w, kp)
++        goal_kp = _keypoints_world(
++            goal_pos + slide.unsqueeze(-1) * axis_w, self.goal_viz.data.root_quat_w, kp
++        )
++        return torch.norm(obj_kp - goal_kp, dim=-1).max(dim=-1).values
++
++    def _retract_hand_dist(self, axis_w: torch.Tensor | None) -> torch.Tensor:
++        """How far the hand has retracted: mean fingertip distance to the object (original), or
++        with retract_back_along_axis, how far the mean fingertip position is in front of the
++        object along the axis (negative = behind it)."""
++        if axis_w is None or not self.cfg.precise_assembly.retract_back_along_axis:
++            return self._curr_fingertip_distances.mean(dim=-1)
++        ft = self.robot.data.body_pos_w[:, self._fingertip_body_ids].mean(dim=1)
++        return ((ft - self.object.data.root_pos_w) * axis_w).sum(-1)
++
+     def _get_dones(self) -> tuple[torch.Tensor, torch.Tensor]:
+         update_tolerance_curriculum(self)
++        if self._goal_sym_quats is not None:  # local patch (shape_sorter lesson 3): nearest goal member
++            self._update_symmetric_goal(None, free=False)
+         compute_intermediate_values(self)
+ 
+         pih_cfg = self.cfg.precise_assembly
+@@ -620,17 +746,23 @@ class PreciseAssemblyEnv(PlayEnv):
+             self._just_entered_retract.copy_(just_entered)
+             self.retract_phase |= just_entered
+ 
++            axis_w = self._retract_axis_w()  # local patch (lesson 8); None = original behaviour
+             object_at_goal = (
+-                self._keypoints_max_dist
++                self._retract_object_err(axis_w)
+                 <= pih_cfg.retract_success_tolerance * self.cfg.reward.keypoint_scale
+             )
+-            mean_fingertip_dist = self._curr_fingertip_distances.mean(dim=-1)
++            mean_fingertip_dist = self._retract_hand_dist(axis_w)
+             just_retracted = (
+                 (mean_fingertip_dist > pih_cfg.retract_distance_threshold)
+                 & self.retract_phase
+                 & ~self.retract_succeeded
+                 & object_at_goal
+             )
++            if pih_cfg.retract_hold_steps > 1:  # local patch (lesson 8): must hold N steps in a row
++                self._retract_hold = torch.where(
++                    just_retracted, self._retract_hold + 1, torch.zeros_like(self._retract_hold)
++                )
++                just_retracted = self._retract_hold >= pih_cfg.retract_hold_steps
+             self._just_retracted.copy_(just_retracted)
+             self.retract_succeeded |= just_retracted
+ 
+@@ -721,11 +853,21 @@ class PreciseAssemblyEnv(PlayEnv):
+         self.extras["mean_rg_prev_ep_successes"] = mean_rg_eps
+ 
+         if pih_cfg.enable_retract:
+-            object_at_goal = (
+-                self._keypoints_max_dist
+-                <= pih_cfg.retract_success_tolerance * self.cfg.reward.keypoint_scale
+-            ).float()
+-            mean_fingertip_dist = self._curr_fingertip_distances.mean(dim=-1)
++            retract_tol = pih_cfg.retract_success_tolerance * self.cfg.reward.keypoint_scale
++            axis_w = self._retract_axis_w()  # local patch (lesson 8); None = original behaviour
++            obj_err = self._retract_object_err(axis_w)
++            if pih_cfg.retract_reward_gate_soft > 0:  # local patch, see precise_assembly_env_cfg.py
++                object_at_goal = torch.exp(
++                    -(obj_err - retract_tol).clamp(min=0)
++                    / pih_cfg.retract_reward_gate_soft
++                )
++            else:
++                object_at_goal = (obj_err <= retract_tol).float()
++            mean_fingertip_dist = self._retract_hand_dist(axis_w)
++            if axis_w is not None and pih_cfg.retract_back_along_axis:  # lesson 8: behind = no reward
++                mean_fingertip_dist = mean_fingertip_dist.clamp(min=0.0)
++            if pih_cfg.retract_reward_max_dist > 0:  # local patch, see precise_assembly_env_cfg.py
++                mean_fingertip_dist = mean_fingertip_dist.clamp(max=pih_cfg.retract_reward_max_dist)
+             retract_rew = (
+                 mean_fingertip_dist * pih_cfg.retract_reward_scale * object_at_goal
+                 + self._just_retracted.float() * self.retract_success_bonus
+@@ -747,6 +889,10 @@ class PreciseAssemblyEnv(PlayEnv):
+             )
+             self.extras["retract_success_bonus"] = self.retract_success_bonus
+ 
++        if self._goal_sym_quats is not None:  # local patch (shape_sorter lesson 3)
++            self.extras["goal_sym_switch_rate"] = self._goal_sym_switch_rate
++            self.extras["goal_sym_nonbase_frac"] = (self._goal_sym_idx != 0).float().mean()
++
+         log_step_metrics(self)
+         self._log_peg_metrics()
+         return reward
+diff --git a/isaacsimenvs/tasks/precise_assembly/precise_assembly_env_cfg.py b/isaacsimenvs/tasks/precise_assembly/precise_assembly_env_cfg.py
+index 2770f45..086c5f4 100644
+--- a/isaacsimenvs/tasks/precise_assembly/precise_assembly_env_cfg.py
++++ b/isaacsimenvs/tasks/precise_assembly/precise_assembly_env_cfg.py
+@@ -45,6 +45,20 @@ class PreciseAssemblyCfg:
+     # derived insertion goals. Range is symmetric: yaw ~ U(-range, +range).
+     # Default 0.0 keeps legacy behavior (identity hole quat).
+     hole_yaw_range_deg: float = 0.0
++    # Local patch (shape_sorter lesson 2): candidate places for the receptive; each env picks one
++    # per reset. A slot is (x_min, x_max, y_min, y_max, z_min, z_max, yaw_deg): x/y relative to the
++    # table centre, z = height above the table top, yaw = fixed rotation about +Z (hole_yaw_range_deg
++    # adds jitter on top). Empty = original behaviour (hole_x/y_range, problem.hole_z_offset, yaw range).
++    hole_slots: tuple = ()
++    # Local patch (shape_sorter lesson 3): a symmetric object has a SET of goal poses. Each entry is a
++    # rotation g (w, x, y, z) in the OBJECT frame that maps the object onto itself; the goal set is
++    # {goal * g}. Non-empty -> every step goal_viz (which feeds the keypoint reward, the success test,
++    # the retract test and the keypoints_rel_goal observation) is moved to the member with the
++    # smallest rotation angle to the object's orientation. A switch must be closer by
++    # goal_symmetry_switch_margin_deg so the goal does not flicker at ties. Identity is added if
++    # missing. Empty = original single goal.
++    goal_symmetries: tuple = ()
++    goal_symmetry_switch_margin_deg: float = 10.0
+ 
+     goal_xy_obs_noise: float = 0.002
+     # Per-episode yaw obs noise about world +Z applied to the observed goal
+@@ -65,6 +79,32 @@ class PreciseAssemblyCfg:
+     retract_distance_threshold: float = 0.1
+     retract_success_bonus: float = 1000.0
+     retract_success_tolerance: float = 0.005
++    # Local patch (hang_tag lesson 7): gate of the retract shaping reward.
++    # 0 = original hard gate (object within retract_success_tolerance).
++    # > 0 = soft gate exp(-excess / value), excess = how far (m) the object is
++    # beyond that tolerance. Only the shaping reward changes, not the success test.
++    retract_reward_gate_soft: float = 0.0
++    # Local patch (hang_tag lesson 7, round 2): cap (m) on the fingertip distance
++    # used by the retract shaping reward. 0 = no cap (original). Without a cap,
++    # an episode whose object sits just outside the tolerance can never trigger
++    # retract success, so the hand may move arbitrarily far and keep collecting
++    # shaping reward (seen in round 1: hand ~1.5 m away, ~57 reward/step).
++    retract_reward_max_dist: float = 0.0
++    # Local patch (hang_tag lesson 8): retract check and reward for a hook. All off by default.
++    # Axis of the fixture (hole frame) the object may slide along and the hand should back off
++    # along: "" = off (original), or "x" / "y" / "z" / "-x" / "-y" / "-z".
++    retract_axis: str = ""
++    # With an axis: the object's offset along it, relative to the final goal and clamped to
++    # [retract_slide_min, retract_slide_max] (m), is ignored by the retract check and by the
++    # retract reward gate ("anywhere on the hook counts"). min >= max = off.
++    retract_slide_min: float = 0.0
++    retract_slide_max: float = 0.0
++    # With an axis: True = the retract distance (success check, shaping reward) is how far the
++    # mean fingertip position is in front of the object along the axis (backing off), instead
++    # of the mean fingertip distance in any direction.
++    retract_back_along_axis: bool = False
++    # The retract success condition must hold this many policy steps in a row (0/1 = one step).
++    retract_hold_steps: int = 0
+ 
+     # When True, the lift_rew / lift_bonus terms apply to insertion-only envs
+     # (not only random-goal envs). Used by dense-trajectory experiments where
+diff --git a/rl_games/rl_games/algos_torch/torch_ext.py b/rl_games/rl_games/algos_torch/torch_ext.py
+index 7c3d2bb..9d1cde3 100644
+--- a/rl_games/rl_games/algos_torch/torch_ext.py
++++ b/rl_games/rl_games/algos_torch/torch_ext.py
+@@ -71,11 +71,29 @@ def safe_filesystem_op(func, *args, **kwargs):
+     raise RuntimeError(f'Could not execute {func}, give up after {num_attempts} attempts...')
+ 
+ def safe_symlink(src, dst):
++    if os.name != 'nt':
++        try:
++            safe_filesystem_op(os.remove, dst)
++        except (FileExistsError, RuntimeError):
++            pass
++        safe_filesystem_op(os.symlink, src, dst)
++        return
++
++    # [Windows patch] Creating symlinks needs admin rights or Developer Mode (WinError 1314),
++    # and the retry loop above would sleep 1+2+4+8+16 s on every attempt before crashing.
++    # Use a hard link instead (no special rights on NTFS, instant, and it follows in-place
++    # rewrites of the source file like the symlink did); fall back to a plain copy.
++    import shutil
++    src_abs = src if os.path.isabs(src) else os.path.normpath(os.path.join(os.path.dirname(dst), src))
++    if os.path.lexists(dst):
++        os.remove(dst)
+     try:
+-        safe_filesystem_op(os.remove, dst)
+-    except (FileExistsError, RuntimeError):
+-        pass
+-    safe_filesystem_op(os.symlink, src, dst)
++        os.symlink(src, dst)
++    except OSError:
++        try:
++            os.link(src_abs, dst)
++        except OSError:
++            shutil.copyfile(src_abs, dst)
+ 
+ def safe_save(state, filename):
+     return safe_filesystem_op(torch.save, state, filename)

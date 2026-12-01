@@ -45,6 +45,30 @@ class PreciseAssemblyCfg:
     # derived insertion goals. Range is symmetric: yaw ~ U(-range, +range).
     # Default 0.0 keeps legacy behavior (identity hole quat).
     hole_yaw_range_deg: float = 0.0
+    # Local patch (shape_sorter lesson 2): candidate places for the receptive; each env picks one
+    # per reset. A slot is (x_min, x_max, y_min, y_max, z_min, z_max, yaw_deg): x/y relative to the
+    # table centre, z = height above the table top, yaw = fixed rotation about +Z (hole_yaw_range_deg
+    # adds jitter on top). Empty = original behaviour (hole_x/y_range, problem.hole_z_offset, yaw range).
+    hole_slots: tuple = ()
+    # Local patch (shape_sorter lesson 3): a symmetric object has a SET of goal poses. Each entry is a
+    # rotation g (w, x, y, z) in the OBJECT frame that maps the object onto itself; the goal set is
+    # {goal * g}. Non-empty -> every step goal_viz (which feeds the keypoint reward, the success test,
+    # the retract test and the keypoints_rel_goal observation) is moved to the member with the
+    # smallest rotation angle to the object's orientation. A switch must be closer by
+    # goal_symmetry_switch_margin_deg so the goal does not flicker at ties. Identity is added if
+    # missing. Empty = original single goal.
+    goal_symmetries: tuple = ()
+    goal_symmetry_switch_margin_deg: float = 10.0
+    # Local patch (shape_sorter lesson 6): extra shaping for lining the object's leading end up with the
+    # hole during the last subgoal (the push in). The keypoint error is dominated by the axial distance
+    # still to go, so lateral alignment earns almost nothing from it. tip = the end of the object at
+    # +-insertion_tip_dist along its local x that is deeper along insertion_hole_axis of the receptive
+    # frame (the hole opens towards +axis); lateral = distance of that tip from the goal's axis line.
+    # reward = scale * (closest-so-far lateral - lateral)+, only during the last subgoal outside the
+    # retract phase; the closest-so-far tracker is cleared with the other goal trackers. 0 = off.
+    insertion_lateral_reward_scale: float = 0.0
+    insertion_hole_axis: str = "x"
+    insertion_tip_dist: float = 0.0
 
     goal_xy_obs_noise: float = 0.002
     # Per-episode yaw obs noise about world +Z applied to the observed goal

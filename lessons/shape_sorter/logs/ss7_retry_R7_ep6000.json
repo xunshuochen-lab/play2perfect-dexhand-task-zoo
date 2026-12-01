@@ -1,0 +1,18 @@
+{
+ "checkpoint": "D:\\play2perfect\\outputs\\2026-12-01\\11-31-22\\0_finetune_shapesorter_ch0_catch_r3\\nn\\last_0_finetune_shapesorter_ch0_catch_r3_ep_6000_rew__6349.1685_.pth",
+ "table": "new",
+ "wall": "xm",
+ "n": 1024,
+ "unfinished": 0,
+ "success": 0.9130859375,
+ "timeout": 0.0859375,
+ "fall": 0.0009765625,
+ "dropped": 69,
+ "dropped_on_shelf": 23,
+ "dropped_after_pre": 65,
+ "relifted": 63,
+ "success_after_drop": 15,
+ "timeout_after_drop": 54,
+ "relift_delay_s_median": 1.6833333333333333,
+ "success_no_drop": 0.9633507853403142
+}

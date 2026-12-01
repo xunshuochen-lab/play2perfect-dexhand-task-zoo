@@ -1,0 +1,184 @@
+<?xml version="1.0"?>
+<!--
+  孔座，孔口带 2 mm 宽的 45° 倒角（漏斗）。孔口 37 mm 见方，往里 2 mm 收到 33 mm。原点、朝向和原来的孔座一样。
+  由 play2perfect_lessons/shape_sorter/ss1_make_parts.py 生成，不要手改；改尺寸请改 ss_design.py。
+-->
+<robot name="hole_plaque_ch2">
+  <material name="back_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="top_outer_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="top_deep_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="top_mouth_l_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="top_mouth_r_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="top_chamfer_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="bottom_outer_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="bottom_deep_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="bottom_mouth_l_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="bottom_mouth_r_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="bottom_chamfer_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="left_outer_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="left_deep_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="left_chamfer_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="right_outer_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="right_deep_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="right_chamfer_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <link name="hole_plaque_ch2">
+    <visual>  <!-- back -->
+      <origin xyz="0.005000 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.010000 0.100000 0.100000"/></geometry>
+      <material name="back_mat"/>
+    </visual>
+    <visual>  <!-- top_outer -->
+      <origin xyz="0.035000 0.000000 0.034250" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.100000 0.031500"/></geometry>
+      <material name="top_outer_mat"/>
+    </visual>
+    <visual>  <!-- top_deep -->
+      <origin xyz="0.034000 0.000000 0.017500" rpy="0 0 0.000000"/>
+      <geometry><box size="0.048000 0.100000 0.002000"/></geometry>
+      <material name="top_deep_mat"/>
+    </visual>
+    <visual>  <!-- top_mouth_l -->
+      <origin xyz="0.059000 0.034250 0.017500" rpy="0 0 0.000000"/>
+      <geometry><box size="0.002000 0.031500 0.002000"/></geometry>
+      <material name="top_mouth_l_mat"/>
+    </visual>
+    <visual>  <!-- top_mouth_r -->
+      <origin xyz="0.059000 -0.034250 0.017500" rpy="0 0 0.000000"/>
+      <geometry><box size="0.002000 0.031500 0.002000"/></geometry>
+      <material name="top_mouth_r_mat"/>
+    </visual>
+    <visual>  <!-- top_chamfer -->
+      <origin xyz="0.058500 0.000000 0.018000" rpy="0.000000 -0.785398 0.000000"/>
+      <geometry><box size="0.002828 0.037000 0.001414"/></geometry>
+      <material name="top_chamfer_mat"/>
+    </visual>
+    <visual>  <!-- bottom_outer -->
+      <origin xyz="0.035000 0.000000 -0.034250" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.100000 0.031500"/></geometry>
+      <material name="bottom_outer_mat"/>
+    </visual>
+    <visual>  <!-- bottom_deep -->
+      <origin xyz="0.034000 0.000000 -0.017500" rpy="0 0 0.000000"/>
+      <geometry><box size="0.048000 0.100000 0.002000"/></geometry>
+      <material name="bottom_deep_mat"/>
+    </visual>
+    <visual>  <!-- bottom_mouth_l -->
+      <origin xyz="0.059000 0.034250 -0.017500" rpy="0 0 0.000000"/>
+      <geometry><box size="0.002000 0.031500 0.002000"/></geometry>
+      <material name="bottom_mouth_l_mat"/>
+    </visual>
+    <visual>  <!-- bottom_mouth_r -->
+      <origin xyz="0.059000 -0.034250 -0.017500" rpy="0 0 0.000000"/>
+      <geometry><box size="0.002000 0.031500 0.002000"/></geometry>
+      <material name="bottom_mouth_r_mat"/>
+    </visual>
+    <visual>  <!-- bottom_chamfer -->
+      <origin xyz="0.058500 0.000000 -0.018000" rpy="0.000000 0.785398 0.000000"/>
+      <geometry><box size="0.002828 0.037000 0.001414"/></geometry>
+      <material name="bottom_chamfer_mat"/>
+    </visual>
+    <visual>  <!-- left_outer -->
+      <origin xyz="0.035000 0.034250 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.031500 0.033000"/></geometry>
+      <material name="left_outer_mat"/>
+    </visual>
+    <visual>  <!-- left_deep -->
+      <origin xyz="0.034000 0.017500 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.048000 0.002000 0.033000"/></geometry>
+      <material name="left_deep_mat"/>
+    </visual>
+    <visual>  <!-- left_chamfer -->
+      <origin xyz="0.058500 0.018000 0.000000" rpy="0.000000 0.000000 0.785398"/>
+      <geometry><box size="0.002828 0.001414 0.037000"/></geometry>
+      <material name="left_chamfer_mat"/>
+    </visual>
+    <visual>  <!-- right_outer -->
+      <origin xyz="0.035000 -0.034250 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.031500 0.033000"/></geometry>
+      <material name="right_outer_mat"/>
+    </visual>
+    <visual>  <!-- right_deep -->
+      <origin xyz="0.034000 -0.017500 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.048000 0.002000 0.033000"/></geometry>
+      <material name="right_deep_mat"/>
+    </visual>
+    <visual>  <!-- right_chamfer -->
+      <origin xyz="0.058500 -0.018000 0.000000" rpy="0.000000 0.000000 -0.785398"/>
+      <geometry><box size="0.002828 0.001414 0.037000"/></geometry>
+      <material name="right_chamfer_mat"/>
+    </visual>
+    <collision>  <!-- back -->
+      <origin xyz="0.005000 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.010000 0.100000 0.100000"/></geometry>
+    </collision>
+    <collision>  <!-- top_outer -->
+      <origin xyz="0.035000 0.000000 0.034250" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.100000 0.031500"/></geometry>
+    </collision>
+    <collision>  <!-- top_deep -->
+      <origin xyz="0.034000 0.000000 0.017500" rpy="0 0 0.000000"/>
+      <geometry><box size="0.048000 0.100000 0.002000"/></geometry>
+    </collision>
+    <collision>  <!-- top_mouth_l -->
+      <origin xyz="0.059000 0.034250 0.017500" rpy="0 0 0.000000"/>
+      <geometry><box size="0.002000 0.031500 0.002000"/></geometry>
+    </collision>
+    <collision>  <!-- top_mouth_r -->
+      <origin xyz="0.059000 -0.034250 0.017500" rpy="0 0 0.000000"/>
+      <geometry><box size="0.002000 0.031500 0.002000"/></geometry>
+    </collision>
+    <collision>  <!-- top_chamfer -->
+      <origin xyz="0.058500 0.000000 0.018000" rpy="0.000000 -0.785398 0.000000"/>
+      <geometry><box size="0.002828 0.037000 0.001414"/></geometry>
+    </collision>
+    <collision>  <!-- bottom_outer -->
+      <origin xyz="0.035000 0.000000 -0.034250" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.100000 0.031500"/></geometry>
+    </collision>
+    <collision>  <!-- bottom_deep -->
+      <origin xyz="0.034000 0.000000 -0.017500" rpy="0 0 0.000000"/>
+      <geometry><box size="0.048000 0.100000 0.002000"/></geometry>
+    </collision>
+    <collision>  <!-- bottom_mouth_l -->
+      <origin xyz="0.059000 0.034250 -0.017500" rpy="0 0 0.000000"/>
+      <geometry><box size="0.002000 0.031500 0.002000"/></geometry>
+    </collision>
+    <collision>  <!-- bottom_mouth_r -->
+      <origin xyz="0.059000 -0.034250 -0.017500" rpy="0 0 0.000000"/>
+      <geometry><box size="0.002000 0.031500 0.002000"/></geometry>
+    </collision>
+    <collision>  <!-- bottom_chamfer -->
+      <origin xyz="0.058500 0.000000 -0.018000" rpy="0.000000 0.785398 0.000000"/>
+      <geometry><box size="0.002828 0.037000 0.001414"/></geometry>
+    </collision>
+    <collision>  <!-- left_outer -->
+      <origin xyz="0.035000 0.034250 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.031500 0.033000"/></geometry>
+    </collision>
+    <collision>  <!-- left_deep -->
+      <origin xyz="0.034000 0.017500 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.048000 0.002000 0.033000"/></geometry>
+    </collision>
+    <collision>  <!-- left_chamfer -->
+      <origin xyz="0.058500 0.018000 0.000000" rpy="0.000000 0.000000 0.785398"/>
+      <geometry><box size="0.002828 0.001414 0.037000"/></geometry>
+    </collision>
+    <collision>  <!-- right_outer -->
+      <origin xyz="0.035000 -0.034250 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.031500 0.033000"/></geometry>
+    </collision>
+    <collision>  <!-- right_deep -->
+      <origin xyz="0.034000 -0.017500 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.048000 0.002000 0.033000"/></geometry>
+    </collision>
+    <collision>  <!-- right_chamfer -->
+      <origin xyz="0.058500 -0.018000 0.000000" rpy="0.000000 0.000000 -0.785398"/>
+      <geometry><box size="0.002828 0.001414 0.037000"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.030000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="10.000000"/>
+      <inertia ixx="1.0000e-01" ixy="0.0000e+00" ixz="0.0000e+00" iyy="1.0000e-01" iyz="0.0000e+00" izz="1.0000e-01"/>
+    </inertial>
+  </link>
+</robot>

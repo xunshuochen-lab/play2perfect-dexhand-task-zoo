@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<!--
+  孔座：背板 + 围着方孔的 4 块。原点在背面（贴墙那面）中心，+x 从墙里指出来，孔口在 x = 总厚。
+  由 play2perfect_lessons/shape_sorter/ss1_make_parts.py 生成，不要手改；改尺寸请改 ss_design.py。
+-->
+<robot name="hole_plaque">
+  <material name="back_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="top_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="bottom_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="left_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <material name="right_mat"><color rgba="0.470 0.470 0.470 1.000"/></material>
+  <link name="hole_plaque">
+    <visual>  <!-- back -->
+      <origin xyz="0.005000 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.010000 0.100000 0.100000"/></geometry>
+      <material name="back_mat"/>
+    </visual>
+    <visual>  <!-- top -->
+      <origin xyz="0.035000 0.000000 0.033250" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.100000 0.033500"/></geometry>
+      <material name="top_mat"/>
+    </visual>
+    <visual>  <!-- bottom -->
+      <origin xyz="0.035000 0.000000 -0.033250" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.100000 0.033500"/></geometry>
+      <material name="bottom_mat"/>
+    </visual>
+    <visual>  <!-- left -->
+      <origin xyz="0.035000 0.033250 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.033500 0.033000"/></geometry>
+      <material name="left_mat"/>
+    </visual>
+    <visual>  <!-- right -->
+      <origin xyz="0.035000 -0.033250 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.033500 0.033000"/></geometry>
+      <material name="right_mat"/>
+    </visual>
+    <collision>  <!-- back -->
+      <origin xyz="0.005000 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.010000 0.100000 0.100000"/></geometry>
+    </collision>
+    <collision>  <!-- top -->
+      <origin xyz="0.035000 0.000000 0.033250" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.100000 0.033500"/></geometry>
+    </collision>
+    <collision>  <!-- bottom -->
+      <origin xyz="0.035000 0.000000 -0.033250" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.100000 0.033500"/></geometry>
+    </collision>
+    <collision>  <!-- left -->
+      <origin xyz="0.035000 0.033250 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.033500 0.033000"/></geometry>
+    </collision>
+    <collision>  <!-- right -->
+      <origin xyz="0.035000 -0.033250 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.050000 0.033500 0.033000"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.030000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="10.000000"/>
+      <inertia ixx="1.0000e-01" ixy="0.0000e+00" ixz="0.0000e+00" iyy="1.0000e-01" iyz="0.0000e+00" izz="1.0000e-01"/>
+    </inertial>
+  </link>
+</robot>

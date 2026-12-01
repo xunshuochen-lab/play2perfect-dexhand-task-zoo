@@ -1,0 +1,226 @@
+{
+ "variant": "sym8",
+ "checkpoint": "D:\\play2perfect\\outputs\\2026-11-30\\12-37-28\\0_finetune_shapesorter_ch2_lat\\nn\\last_0_finetune_shapesorter_ch2_lat_ep_500_rew_4608.323.pth",
+ "num_envs": 1024,
+ "steps": 1173,
+ "set": [
+  "precise_assembly.problem=shape_sorter_square_ch2",
+  "precise_assembly.goal_xy_obs_noise=0.0"
+ ],
+ "unfinished": 0,
+ "bad_init": 10,
+ "valid": 1014,
+ "lifted": 0.9960552268244576,
+ "reach_pre": 0.9437869822485208,
+ "reach_ins": 0.5187376725838264,
+ "retract": 0.5187376725838264,
+ "phys_mouth": 0.9122287968441815,
+ "phys_inserted": 0.5581854043392505,
+ "phys_end_in": 0.5512820512820513,
+ "max_depth_cm": [
+  0.2,
+  4.4,
+  4.9
+ ],
+ "reasons": {
+  "timeout": 0.34516765285996054,
+  "fall": 0.13609467455621302,
+  "hand_far": 0.0,
+  "max_successes": 0.5187376725838264,
+  "dropped": 0.0
+ },
+ "t_lift": [
+  1.7
+ ],
+ "t_pre": [
+  3.0
+ ],
+ "t_ins": [
+  4.2
+ ],
+ "start_angle_base": [
+  97.4,
+  130.2,
+  156.5
+ ],
+ "start_angle_goal": [
+  48.7,
+  64.6,
+  79.8
+ ],
+ "by_wall": {
+  "后墙": {
+   "n": 336,
+   "reach_pre": 0.8898809523809523,
+   "reach_ins": 0.3630952380952381,
+   "retract": 0.3630952380952381,
+   "phys_inserted": 0.4107142857142857,
+   "stuck_ins": 0.5267857142857143,
+   "stuck_tip_out_mm": [
+    -0.6,
+    -0.0,
+    0.2
+   ],
+   "stuck_tip_off_mm": [
+    3.1,
+    6.6,
+    9.6
+   ],
+   "stuck_max_depth_cm": [
+    0.0,
+    0.2,
+    0.4
+   ],
+   "fall": 0.02976190476190476
+  },
+  "x- 侧墙": {
+   "n": 328,
+   "reach_pre": 0.9817073170731707,
+   "reach_ins": 0.35060975609756095,
+   "retract": 0.35060975609756095,
+   "phys_inserted": 0.36585365853658536,
+   "stuck_ins": 0.6310975609756098,
+   "stuck_tip_out_mm": [
+    -0.4,
+    -0.1,
+    0.1
+   ],
+   "stuck_tip_off_mm": [
+    4.5,
+    6.4,
+    8.5
+   ],
+   "stuck_max_depth_cm": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "fall": 0.3719512195121951
+  },
+  "x+ 侧墙": {
+   "n": 350,
+   "reach_pre": 0.96,
+   "reach_ins": 0.8257142857142857,
+   "retract": 0.8257142857142857,
+   "phys_inserted": 0.88,
+   "stuck_ins": 0.13428571428571429,
+   "stuck_tip_out_mm": [
+    -38.6,
+    -1.4,
+    -0.1
+   ],
+   "stuck_tip_off_mm": [
+    1.5,
+    2.2,
+    6.3
+   ],
+   "stuck_max_depth_cm": [
+    0.1,
+    0.2,
+    4.0
+   ],
+   "fall": 0.017142857142857144
+  }
+ },
+ "k_at_pre": [
+  131,
+  123,
+  93,
+  131,
+  118,
+  124,
+  114,
+  123
+ ],
+ "stuck_pre": {
+  "frac": 0.05226824457593689,
+  "min_err_mm": [
+   15.0,
+   18.2,
+   34.5
+  ],
+  "pos_err_mm": [
+   7.2,
+   11.1,
+   23.1
+  ],
+  "ang_err_deg": [
+   6.8,
+   10.2,
+   17.9
+  ]
+ },
+ "stuck_ins": {
+  "frac": 0.4250493096646943,
+  "min_err_mm": [
+   50.5,
+   51.0,
+   51.9
+  ],
+  "dx_mm": [
+   49.3,
+   49.9,
+   50.1
+  ],
+  "dy_mm": [
+   -2.4,
+   -0.5,
+   2.0
+  ],
+  "dz_mm": [
+   -3.8,
+   -0.0,
+   3.7
+  ],
+  "ang_err_deg": [
+   2.6,
+   4.2,
+   6.6
+  ],
+  "mouth": 0.9048723897911833,
+  "tip_out_mm": [
+   -0.6,
+   -0.1,
+   0.2
+  ],
+  "tip_off_mm": [
+   3.6,
+   6.2,
+   8.9
+  ],
+  "tip_off_ok": 0.12296983599662781,
+  "tilt_deg": [
+   0.8,
+   1.7,
+   3.0
+  ],
+  "max_depth_cm": [
+   0.1,
+   0.2,
+   0.4
+  ]
+ },
+ "pre_err_by_outcome": {
+  "inserted_mm": [
+   6.0,
+   7.6,
+   9.6,
+   11.2,
+   12.6
+  ],
+  "stuck_mm": [
+   7.4,
+   9.0,
+   10.5,
+   12.0,
+   13.0
+  ]
+ },
+ "ins_no_retract": {
+  "n": 0,
+  "frac": 0.0,
+  "end_in": 0.0,
+  "end_depth_cm": [],
+  "timeout": 0.0
+ }
+}

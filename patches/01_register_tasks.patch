@@ -1,0 +1,28 @@
+diff --git a/evaluation/problems/__init__.py b/evaluation/problems/__init__.py
+index 00c71ff..8678161 100644
+--- a/evaluation/problems/__init__.py
++++ b/evaluation/problems/__init__.py
+@@ -190,3 +190,11 @@ def default_insertion_success_tolerance(problem_name: str) -> float:
+     """The problem's own insertion tolerance, or the global default."""
+     tol = PROBLEM_REGISTRY[problem_name].insertion_success_tolerance
+     return DEFAULT_INSERTION_SUCCESS_TOLERANCE if tol is None else float(tol)
++
++
++# [hang_tag 课程] 用户自定义的挂牌挂钩任务。必须放在上面"只保留发布任务"的过滤之后，
++# 否则 PROBLEM_REGISTRY.clear() 会把它清掉。
++from . import hang_tag  # noqa: E402, F401
++
++# [shape_sorter 课程] 用户自定义的方柱插墙任务。和 hang_tag 一样，必须放在上面"只保留发布任务"的过滤之后。
++from . import shape_sorter  # noqa: E402, F401
+diff --git a/isaacsimenvs/tasks/__init__.py b/isaacsimenvs/tasks/__init__.py
+index b536e8c..b21ed96 100644
+--- a/isaacsimenvs/tasks/__init__.py
++++ b/isaacsimenvs/tasks/__init__.py
+@@ -7,5 +7,7 @@ to expose all task ids to ``gym.make`` / ``gym.spec``.
+ 
+ from . import play              # gym.register("Isaacsimenvs-Play-Direct-v0", ...)
+ from . import precise_assembly  # gym.register("Isaacsimenvs-PreciseAssembly-Direct-v0", ...)
++from . import shape_sorter      # [shape_sorter 课程] gym.register("Isaacsimenvs-ShapeSorter-Direct-v0", ...)
++from . import hang_tag          # [hang_tag 课程] gym.register("Isaacsimenvs-HangTag-Direct-v0", ...)
+ 
+ __all__ = ["play", "precise_assembly"]

@@ -1,0 +1,31 @@
+手掌中心到四指指尖 10.9 cm；方柱露在孔座外 7 cm
+手掌中心离孔座正面：F 16.4 cm，S 5 cm
+  后墙 算完
+  x- 侧墙 算完
+  x+ 侧墙 算完
+
+[后墙] 能用的握法（'-' = 够不着）。沿墙位置 = x（m）；孔座设定范围 -0.15 ~ +0.15，高度 22–42 cm
+  离桌面   -0.20  -0.15  -0.10  -0.05  -0.00   0.05   0.10   0.15   0.20
+    12 cm       F      F      F      F      F      F      F      F      F
+    22 cm       F      F      F      F      F      F      F      F      F
+    32 cm       F      F      F      F      F      F      F      F      F
+    42 cm       F      F      F      F      F      F      F      F      F
+  设定范围内够得着 21/21
+
+[x- 侧墙] 能用的握法（'-' = 够不着）。沿墙位置 = y（m）；孔座设定范围 -0.05 ~ +0.15，高度 22–42 cm
+  离桌面   -0.15  -0.10  -0.05   0.00   0.05   0.10   0.15   0.20
+    12 cm    +S-S   +S-S   +S-S  F+S-S  F+S-S    F+S    F+S    F+S
+    22 cm    +S-S   +S-S   +S-S  F+S-S  F+S-S  F+S-S    F+S  F+S-S
+    32 cm       -     +S   +S-S   +S-S   +S-S  F+S-S  F+S-S  F+S-S
+    42 cm       -      -     +S   +S-S   +S-S   +S-S  F+S-S  F+S-S
+  设定范围内够得着 15/15
+
+[x+ 侧墙] 能用的握法（'-' = 够不着）。沿墙位置 = y（m）；孔座设定范围 -0.05 ~ +0.15，高度 22–42 cm
+  离桌面   -0.15  -0.10  -0.05   0.00   0.05   0.10   0.15   0.20
+    12 cm    +S-S   +S-S   +S-S  F+S-S  F+S-S  F+S-S  F+S-S  F+S-S
+    22 cm    +S-S   +S-S   +S-S  F+S-S  F+S-S  F+S-S  F+S-S    F+S
+    32 cm       -   +S-S   +S-S   +S-S   +S-S  F+S-S  F+S-S  F+S-S
+    42 cm       -      -     +S   +S-S   +S-S   +S-S  F+S-S  F+S-S
+  设定范围内够得着 15/15
+
+已保存 D:\robot_twin\play2perfect_lessons\shape_sorter\figures\ss1_reach_topview.png

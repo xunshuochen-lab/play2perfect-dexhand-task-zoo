@@ -1,0 +1,163 @@
+{
+ "variant": "sym8",
+ "checkpoint": "D:\\play2perfect\\outputs\\2026-11-28\\22-11-09\\0_finetune_shapesorter_ch8_r2\\last\\model.pth",
+ "num_envs": 1024,
+ "steps": 1320,
+ "set": [
+  "precise_assembly.problem=shape_sorter_square_ch8",
+  "precise_assembly.goal_xy_obs_noise=0.0"
+ ],
+ "unfinished": 0,
+ "bad_init": 0,
+ "valid": 1024,
+ "lifted": 0.99609375,
+ "reach_pre": 0.9228515625,
+ "reach_ins": 0.3447265625,
+ "retract": 0.2705078125,
+ "phys_mouth": 0.9208984375,
+ "phys_inserted": 0.3876953125,
+ "phys_end_in": 0.2919921875,
+ "max_depth_cm": [
+  0.6,
+  1.1,
+  4.5
+ ],
+ "reasons": {
+  "timeout": 0.5146484375,
+  "fall": 0.21484375,
+  "hand_far": 0.0,
+  "max_successes": 0.2705078125,
+  "dropped": 0.0
+ },
+ "t_lift": [
+  1.6
+ ],
+ "t_pre": [
+  3.0
+ ],
+ "t_ins": [
+  5.2
+ ],
+ "start_angle_base": [
+  97.1,
+  129.7,
+  156.4
+ ],
+ "start_angle_goal": [
+  48.7,
+  64.6,
+  79.8
+ ],
+ "by_wall": {
+  "后墙": {
+   "n": 338,
+   "reach_pre": 0.8757396449704142,
+   "reach_ins": 0.16863905325443787,
+   "retract": 0.14201183431952663,
+   "phys_inserted": 0.23372781065088757
+  },
+  "x- 侧墙": {
+   "n": 329,
+   "reach_pre": 0.9422492401215805,
+   "reach_ins": 0.1641337386018237,
+   "retract": 0.1337386018237082,
+   "phys_inserted": 0.1884498480243161
+  },
+  "x+ 侧墙": {
+   "n": 357,
+   "reach_pre": 0.9495798319327731,
+   "reach_ins": 0.6778711484593838,
+   "retract": 0.5182072829131653,
+   "phys_inserted": 0.7170868347338936
+  }
+ },
+ "k_at_pre": [
+  114,
+  129,
+  96,
+  121,
+  125,
+  132,
+  101,
+  127
+ ],
+ "stuck_pre": {
+  "frac": 0.0732421875,
+  "min_err_mm": [
+   13.8,
+   17.3,
+   39.8
+  ],
+  "pos_err_mm": [
+   5.8,
+   9.4,
+   20.3
+  ],
+  "ang_err_deg": [
+   7.1,
+   12.6,
+   20.5
+  ]
+ },
+ "stuck_ins": {
+  "frac": 0.578125,
+  "min_err_mm": [
+   43.7,
+   47.1,
+   51.7
+  ],
+  "dx_mm": [
+   42.3,
+   44.0,
+   47.8
+  ],
+  "dy_mm": [
+   -3.1,
+   -1.1,
+   1.5
+  ],
+  "dz_mm": [
+   -2.2,
+   0.6,
+   2.5
+  ],
+  "ang_err_deg": [
+   3.2,
+   5.1,
+   8.1
+  ],
+  "mouth": 0.9493243243243243,
+  "tip_out_mm": [
+   -7.7,
+   -5.8,
+   -1.6
+  ],
+  "tip_off_mm": [
+   2.3,
+   4.3,
+   7.7
+  ],
+  "tip_off_ok": 0.15878379344940186,
+  "tilt_deg": [
+   2.0,
+   3.6,
+   5.3
+  ],
+  "max_depth_cm": [
+   0.4,
+   0.7,
+   1.0
+  ]
+ },
+ "ins_no_retract": {
+  "n": 76,
+  "frac": 0.07421875,
+  "end_in": 0.6973684210526315,
+  "end_depth_cm": [
+   0.0,
+   2.9,
+   3.3
+  ],
+  "timeout": 0.9078947368421053
+ }
+}

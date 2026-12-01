@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<!--
+  桌子 + 三面墙 + x- 托板（第 7 课）。第一块是桌板，接着三块墙，最后一块是托板：
+  填满 x- 侧墙和桌子之间的空当，上表面和桌面齐平，方柱掉下来落在托板上，回合不会因为掉到地上而结束。
+  由 play2perfect_lessons/shape_sorter/ss1_make_parts.py 生成，不要手改；改尺寸请改 ss_design.py。
+-->
+<robot name="table_three_walls_catch_xm">
+  <material name="table_mat"><color rgba="0.820 0.560 0.350 1.000"/></material>
+  <material name="wall_back_mat"><color rgba="0.850 0.820 0.750 1.000"/></material>
+  <material name="wall_xm_mat"><color rgba="0.850 0.820 0.750 1.000"/></material>
+  <material name="wall_xp_mat"><color rgba="0.850 0.820 0.750 1.000"/></material>
+  <material name="catch_xm_mat"><color rgba="0.620 0.420 0.260 1.000"/></material>
+  <link name="table_three_walls_catch_xm">
+    <visual>  <!-- table -->
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.475000 0.400000 0.300000"/></geometry>
+      <material name="table_mat"/>
+    </visual>
+    <visual>  <!-- wall_back -->
+      <origin xyz="0.000000 -0.265000 0.300000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.760000 0.030000 0.900000"/></geometry>
+      <material name="wall_back_mat"/>
+    </visual>
+    <visual>  <!-- wall_xm -->
+      <origin xyz="-0.365000 -0.015000 0.300000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.030000 0.530000 0.900000"/></geometry>
+      <material name="wall_xm_mat"/>
+    </visual>
+    <visual>  <!-- wall_xp -->
+      <origin xyz="0.365000 -0.015000 0.300000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.030000 0.530000 0.900000"/></geometry>
+      <material name="wall_xp_mat"/>
+    </visual>
+    <visual>  <!-- catch_xm -->
+      <origin xyz="-0.293750 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.112500 0.500000 0.300000"/></geometry>
+      <material name="catch_xm_mat"/>
+    </visual>
+    <collision>  <!-- table -->
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.475000 0.400000 0.300000"/></geometry>
+    </collision>
+    <collision>  <!-- wall_back -->
+      <origin xyz="0.000000 -0.265000 0.300000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.760000 0.030000 0.900000"/></geometry>
+    </collision>
+    <collision>  <!-- wall_xm -->
+      <origin xyz="-0.365000 -0.015000 0.300000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.030000 0.530000 0.900000"/></geometry>
+    </collision>
+    <collision>  <!-- wall_xp -->
+      <origin xyz="0.365000 -0.015000 0.300000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.030000 0.530000 0.900000"/></geometry>
+    </collision>
+    <collision>  <!-- catch_xm -->
+      <origin xyz="-0.293750 0.000000 0.000000" rpy="0 0 0.000000"/>
+      <geometry><box size="0.112500 0.500000 0.300000"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="500.000000"/>
+      <inertia ixx="1.0000e+03" ixy="0.0000e+00" ixz="0.0000e+00" iyy="1.0000e+03" iyz="0.0000e+00" izz="1.0000e+03"/>
+    </inertial>
+  </link>
+</robot>

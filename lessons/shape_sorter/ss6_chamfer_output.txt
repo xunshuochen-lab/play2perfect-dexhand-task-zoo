@@ -1,0 +1,44 @@
+[1] 生成孔座 URDF（倒角 = 孔口每边多出来的宽度，45°；漏斗底下还是原来的方孔）：
+  已写入 D:\play2perfect\assets\urdf\shape_sorter\hole_plaque_ch8\hole_plaque_ch8.urdf（17 个 visual，17 个 collision）
+    倒角 8 mm：孔口 49 mm -> 8 mm 深处收到 33 mm，17 个长方体
+  已写入 D:\play2perfect\assets\urdf\shape_sorter\hole_plaque_ch4\hole_plaque_ch4.urdf（17 个 visual，17 个 collision）
+    倒角 4 mm：孔口 41 mm -> 4 mm 深处收到 33 mm，17 个长方体
+  已写入 D:\play2perfect\assets\urdf\shape_sorter\hole_plaque_ch2\hole_plaque_ch2.urdf（17 个 visual，17 个 collision）
+    倒角 2 mm：孔口 37 mm -> 2 mm 深处收到 33 mm，17 个长方体
+
+[2] 长方体拼得对不对：随机撒点，和理想的方漏斗逐点比（不一致的点只该落在边界上）
+    倒角 0 mm：孔口附近不一致 0.000%，整个孔座不一致 0.000%
+    倒角 8 mm：孔口附近不一致 0.000%，整个孔座不一致 0.000%
+    倒角 4 mm：孔口附近不一致 0.000%，整个孔座不一致 0.000%
+    倒角 2 mm：孔口附近不一致 0.000%，整个孔座不一致 0.000%
+
+[3] MuJoCo：硬手拿着方柱，端头在孔口外 1 cm、横向偏开 d，沿孔轴往里推 2 秒（推到底再多压 2 mm），松手再看 2 秒
+    横向偏开      0     1     2     3     4     5     6     8    10  mm
+    倒角  0 mm    5.0   5.0   0.6   0.6   0.6   0.6   0.6   0.6   0.6  cm（推进去多深）
+    倒角  8 mm    5.0   5.0   5.0   5.0   5.0   4.9   4.9   4.9   0.7  cm（推进去多深）
+    倒角  4 mm    5.0   5.0   5.0   5.0   5.0   4.9   0.7   0.6   0.5  cm（推进去多深）
+    倒角  2 mm    5.0   5.0   5.0   5.0   0.7   0.6   0.6   0.5   0.4  cm（推进去多深）
+    （5 cm = 插到底；0 左右 = 卡在孔口）
+    倒角  0 mm：能插到底的最大偏差 1 mm；插到底的松手后误差 9.2 mm
+    倒角  8 mm：能插到底的最大偏差 8 mm；插到底的松手后误差 12.4 mm
+    倒角  4 mm：能插到底的最大偏差 5 mm；插到底的松手后误差 10.5 mm
+    倒角  2 mm：能插到底的最大偏差 3 mm；插到底的松手后误差 9.7 mm
+
+[4] 登记新任务（ss2_register.py）：
+    [写入] D:\play2perfect\evaluation\problems\shape_sorter\__init__.py
+    [写入] D:\play2perfect\evaluation\problems\shape_sorter\objects.py
+    [写入] D:\play2perfect\evaluation\problems\shape_sorter\problems.py
+    [修改] D:\play2perfect\evaluation\problems\__init__.py：已经有了，不重复加
+    
+    [验证] 新开一个 Python 进程，像环境一样导入任务表：
+    任务表里有 shape_sorter_square：子目标数 2
+      子目标 0: 位置 (0.12, 0.0, 0.0)  四元数 xyzw (0.0, 1.0, 0.0, 0.0)
+      子目标 1: 位置 (0.07, 0.0, 0.0)  四元数 xyzw (0.0, 1.0, 0.0, 0.0)
+      接收件 URDF： urdf/shape_sorter/hole_plaque/hole_plaque.urdf 存在
+      物体 URDF： D:\play2perfect\assets\urdf\shape_sorter\square_peg\square_peg.urdf 存在
+      尺寸观测 scale： (3.0, 0.75, 0.75)
+      挂牌任务还在： True
+      shape_sorter_square          接收件 urdf/shape_sorter/hole_plaque/hole_plaque.urdf 存在
+      shape_sorter_square_ch2      接收件 urdf/shape_sorter/hole_plaque_ch2/hole_plaque_ch2.urdf 存在
+      shape_sorter_square_ch4      接收件 urdf/shape_sorter/hole_plaque_ch4/hole_plaque_ch4.urdf 存在
+      shape_sorter_square_ch8      接收件 urdf/shape_sorter/hole_plaque_ch8/hole_plaque_ch8.urdf 存在

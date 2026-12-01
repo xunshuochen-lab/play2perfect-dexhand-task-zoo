@@ -1,0 +1,49 @@
+[写入] D:\play2perfect\isaacsimenvs\cfg\task\ShapeSorter.yaml
+    assets.table_urdf                          "assets/urdf/table_narrow.urdf"      -> "assets/urdf/shape_sorter/table_three_walls/table_three_walls.urdf"
+                                              桌子 + 三面墙（第 1 课生成；第 2 课补丁让仓库只读第一块当桌板）
+    assets.object_name                         "peg"                                -> "square_peg"
+                                              环境启动时会按 problem 的登记信息覆盖这一项；写成一致只是为了读起来不糊涂
+    assets.object_urdf                         "assets/urdf/peg_in_hole/peg/peg.urdf" -> "assets/urdf/shape_sorter/square_peg/square_peg.urdf"
+                                              环境启动时会按 problem 的登记信息覆盖这一项；写成一致只是为了读起来不糊涂
+    assets.receptive_urdf                      "assets/urdf/peg_in_hole/holes/hole_tol0p5mm/hole_tol0p5mm.urdf" -> "assets/urdf/shape_sorter/hole_plaque/hole_plaque.urdf"
+                                              环境启动时会按 problem 的登记信息覆盖这一项；写成一致只是为了读起来不糊涂
+    assets.object_scale                        [6.25, 0.75, 0.5]                    -> [3.0, 0.75, 0.75]
+                                              环境启动时会按 problem 的登记信息覆盖这一项；写成一致只是为了读起来不糊涂
+    precise_assembly.problem                   "tight_insertion"                    -> "shape_sorter_square"
+                                              第 2 课登记的方柱插墙任务
+    precise_assembly.hole_slots                （没写）                                 -> [[-0.15, 0.15, -0.25, -0.25, 0.22, 0.42, 90.0], [-0.35, -0.35, -0.05, 0.15, 0.22, 0.42, 0.0], [0.35, 0.35, -0.05, 0.15, 0.22, 0.42, 180.0]]
+                                              孔座每回合随机贴到一面墙上（第 2 课补丁）：后墙 / x- 侧墙 / x+ 侧墙
+    precise_assembly.retract_success_tolerance 0.005                                -> 0.016
+                                              撤离门槛 24 mm：插进 3.5 cm 以上、松手后还在孔里就算（第 2 课 MuJoCo 定 22.5 mm，第 3 课 Isaac 重量后放到 24 mm）
+    precise_assembly.retract_hold_steps        （没写）                                 -> 60
+                                              撤离成功要连续保持 1 秒，不算一瞬间（挂牌第 8 课的补丁）
+    precise_assembly.goal_symmetries           （没写）                                 -> [[1.0, 0.0, 0.0, 0.0], [0.707107, 0.707107, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.707107, -0.707107, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.707107, 0.707107], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, -0.707107, 0.707107]]
+                                              第 3 课补丁：方柱的 8 个对称变换 (w,x,y,z)，每步把目标换成转角最小的等价姿态；写 [] 就是原来的单一目标
+    precise_assembly.goal_symmetry_switch_margin_deg （没写）                                 -> 10.0
+                                              第 3 课：别的等价姿态要少转 10° 才换过去，免得在打平处每步来回跳（ss3_symmetric_goal.py 算的）
+[写入] D:\play2perfect\isaacsimenvs\tasks\shape_sorter\__init__.py
+[修改] D:\play2perfect\isaacsimenvs\tasks\__init__.py：已经有了，不重复加
+
+[检查 1] 逐项比较两个 YAML（共 115 个参数）：不同的有 11 个
+    assets.object_name                           peg                                          -> square_peg
+    assets.object_scale                          [6.25, 0.75, 0.5]                            -> [3.0, 0.75, 0.75]
+    assets.object_urdf                           assets/urdf/peg_in_hole/peg/peg.urdf         -> assets/urdf/shape_sorter/square_peg/square_peg.urdf
+    assets.receptive_urdf                        assets/urdf/peg_in_hole/holes/hole_tol0p5mm/hole_tol0p5mm.urdf -> assets/urdf/shape_sorter/hole_plaque/hole_plaque.urdf
+    assets.table_urdf                            assets/urdf/table_narrow.urdf                -> assets/urdf/shape_sorter/table_three_walls/table_three_walls.urdf
+    precise_assembly.goal_symmetries             None                                         -> [[1.0, 0.0, 0.0, 0.0], [0.707107, 0.707107, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.707107, -0.707107, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.707107, 0.707107], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, -0.707107, 0.707107]]
+    precise_assembly.goal_symmetry_switch_margin_deg None                                         -> 10.0
+    precise_assembly.hole_slots                  None                                         -> [[-0.15, 0.15, -0.25, -0.25, 0.22, 0.42, 90.0], [-0.35, -0.35, -0.05, 0.15, 0.22, 0.42, 0.0], [0.35, 0.35, -0.05, 0.15, 0.22, 0.42, 180.0]]
+    precise_assembly.problem                     tight_insertion                              -> shape_sorter_square
+    precise_assembly.retract_hold_steps          None                                         -> 60
+    precise_assembly.retract_success_tolerance   0.005                                        -> 0.016
+  -> 恰好就是我们改的那几行，其余参数和 PreciseAssembly 完全一样
+
+[检查 2] YAML 里写的物体信息，和登记的 problem 是否一致（环境实际用的是后者）
+    物体名            YAML square_peg                                               登记 square_peg                                               一致
+    接收件 URDF       YAML assets/urdf/shape_sorter/hole_plaque/hole_plaque.urdf    登记 assets/urdf/shape_sorter/hole_plaque/hole_plaque.urdf    一致
+    物体 URDF        YAML D:\play2perfect\assets\urdf\shape_sorter\square_peg\square_peg.urdf 登记 D:\play2perfect\assets\urdf\shape_sorter\square_peg\square_peg.urdf 一致
+    尺寸观测 scale     YAML [3.0, 0.75, 0.75]                                        登记 [3.0, 0.75, 0.75]                                        一致
+    桌子 URDF     D:\play2perfect\assets\urdf\shape_sorter\table_three_walls\table_three_walls.urdf 存在
+  （gym 能不能真的按 id 找到它、补丁管不管用，要在 Isaac Sim 里才能验证：见 ss2_smoke_test.py）
+
+完成。任务 id = Isaacsimenvs-ShapeSorter-Direct-v0

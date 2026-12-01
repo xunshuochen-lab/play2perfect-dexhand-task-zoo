@@ -1,0 +1,602 @@
+[
+{
+"wall": "back",
+"along": -0.2,
+"height": 0.12,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.2,
+"height": 0.22,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.2,
+"height": 0.32,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.2,
+"height": 0.42,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.15,
+"height": 0.12,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.15,
+"height": 0.22,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.15,
+"height": 0.32,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.15,
+"height": 0.42,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.1,
+"height": 0.12,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.1,
+"height": 0.22,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.1,
+"height": 0.32,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.1,
+"height": 0.42,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.05,
+"height": 0.12,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.05,
+"height": 0.22,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.05,
+"height": 0.32,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.05,
+"height": 0.42,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.0,
+"height": 0.12,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.0,
+"height": 0.22,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.0,
+"height": 0.32,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": -0.0,
+"height": 0.42,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.05,
+"height": 0.12,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.05,
+"height": 0.22,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.05,
+"height": 0.32,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.05,
+"height": 0.42,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.1,
+"height": 0.12,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.1,
+"height": 0.22,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.1,
+"height": 0.32,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.1,
+"height": 0.42,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.15,
+"height": 0.12,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.15,
+"height": 0.22,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.15,
+"height": 0.32,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.15,
+"height": 0.42,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.2,
+"height": 0.12,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.2,
+"height": 0.22,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.2,
+"height": 0.32,
+"grips": "F"
+},
+{
+"wall": "back",
+"along": 0.2,
+"height": 0.42,
+"grips": "F"
+},
+{
+"wall": "xm",
+"along": -0.15,
+"height": 0.12,
+"grips": "+S-S"
+},
+{
+"wall": "xm",
+"along": -0.15,
+"height": 0.22,
+"grips": "+S-S"
+},
+{
+"wall": "xm",
+"along": -0.15,
+"height": 0.32,
+"grips": ""
+},
+{
+"wall": "xm",
+"along": -0.15,
+"height": 0.42,
+"grips": ""
+},
+{
+"wall": "xm",
+"along": -0.1,
+"height": 0.12,
+"grips": "+S-S"
+},
+{
+"wall": "xm",
+"along": -0.1,
+"height": 0.22,
+"grips": "+S-S"
+},
+{
+"wall": "xm",
+"along": -0.1,
+"height": 0.32,
+"grips": "+S"
+},
+{
+"wall": "xm",
+"along": -0.1,
+"height": 0.42,
+"grips": ""
+},
+{
+"wall": "xm",
+"along": -0.05,
+"height": 0.12,
+"grips": "+S-S"
+},
+{
+"wall": "xm",
+"along": -0.05,
+"height": 0.22,
+"grips": "+S-S"
+},
+{
+"wall": "xm",
+"along": -0.05,
+"height": 0.32,
+"grips": "+S-S"
+},
+{
+"wall": "xm",
+"along": -0.05,
+"height": 0.42,
+"grips": "+S"
+},
+{
+"wall": "xm",
+"along": 0.0,
+"height": 0.12,
+"grips": "F+S-S"
+},
+{
+"wall": "xm",
+"along": 0.0,
+"height": 0.22,
+"grips": "F+S-S"
+},
+{
+"wall": "xm",
+"along": 0.0,
+"height": 0.32,
+"grips": "+S-S"
+},
+{
+"wall": "xm",
+"along": 0.0,
+"height": 0.42,
+"grips": "+S-S"
+},
+{
+"wall": "xm",
+"along": 0.05,
+"height": 0.12,
+"grips": "F+S-S"
+},
+{
+"wall": "xm",
+"along": 0.05,
+"height": 0.22,
+"grips": "F+S-S"
+},
+{
+"wall": "xm",
+"along": 0.05,
+"height": 0.32,
+"grips": "+S-S"
+},
+{
+"wall": "xm",
+"along": 0.05,
+"height": 0.42,
+"grips": "+S-S"
+},
+{
+"wall": "xm",
+"along": 0.1,
+"height": 0.12,
+"grips": "F+S"
+},
+{
+"wall": "xm",
+"along": 0.1,
+"height": 0.22,
+"grips": "F+S-S"
+},
+{
+"wall": "xm",
+"along": 0.1,
+"height": 0.32,
+"grips": "F+S-S"
+},
+{
+"wall": "xm",
+"along": 0.1,
+"height": 0.42,
+"grips": "+S-S"
+},
+{
+"wall": "xm",
+"along": 0.15,
+"height": 0.12,
+"grips": "F+S"
+},
+{
+"wall": "xm",
+"along": 0.15,
+"height": 0.22,
+"grips": "F+S"
+},
+{
+"wall": "xm",
+"along": 0.15,
+"height": 0.32,
+"grips": "F+S-S"
+},
+{
+"wall": "xm",
+"along": 0.15,
+"height": 0.42,
+"grips": "F+S-S"
+},
+{
+"wall": "xm",
+"along": 0.2,
+"height": 0.12,
+"grips": "F+S"
+},
+{
+"wall": "xm",
+"along": 0.2,
+"height": 0.22,
+"grips": "F+S-S"
+},
+{
+"wall": "xm",
+"along": 0.2,
+"height": 0.32,
+"grips": "F+S-S"
+},
+{
+"wall": "xm",
+"along": 0.2,
+"height": 0.42,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": -0.15,
+"height": 0.12,
+"grips": "+S-S"
+},
+{
+"wall": "xp",
+"along": -0.15,
+"height": 0.22,
+"grips": "+S-S"
+},
+{
+"wall": "xp",
+"along": -0.15,
+"height": 0.32,
+"grips": ""
+},
+{
+"wall": "xp",
+"along": -0.15,
+"height": 0.42,
+"grips": ""
+},
+{
+"wall": "xp",
+"along": -0.1,
+"height": 0.12,
+"grips": "+S-S"
+},
+{
+"wall": "xp",
+"along": -0.1,
+"height": 0.22,
+"grips": "+S-S"
+},
+{
+"wall": "xp",
+"along": -0.1,
+"height": 0.32,
+"grips": "+S-S"
+},
+{
+"wall": "xp",
+"along": -0.1,
+"height": 0.42,
+"grips": ""
+},
+{
+"wall": "xp",
+"along": -0.05,
+"height": 0.12,
+"grips": "+S-S"
+},
+{
+"wall": "xp",
+"along": -0.05,
+"height": 0.22,
+"grips": "+S-S"
+},
+{
+"wall": "xp",
+"along": -0.05,
+"height": 0.32,
+"grips": "+S-S"
+},
+{
+"wall": "xp",
+"along": -0.05,
+"height": 0.42,
+"grips": "+S"
+},
+{
+"wall": "xp",
+"along": 0.0,
+"height": 0.12,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": 0.0,
+"height": 0.22,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": 0.0,
+"height": 0.32,
+"grips": "+S-S"
+},
+{
+"wall": "xp",
+"along": 0.0,
+"height": 0.42,
+"grips": "+S-S"
+},
+{
+"wall": "xp",
+"along": 0.05,
+"height": 0.12,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": 0.05,
+"height": 0.22,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": 0.05,
+"height": 0.32,
+"grips": "+S-S"
+},
+{
+"wall": "xp",
+"along": 0.05,
+"height": 0.42,
+"grips": "+S-S"
+},
+{
+"wall": "xp",
+"along": 0.1,
+"height": 0.12,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": 0.1,
+"height": 0.22,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": 0.1,
+"height": 0.32,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": 0.1,
+"height": 0.42,
+"grips": "+S-S"
+},
+{
+"wall": "xp",
+"along": 0.15,
+"height": 0.12,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": 0.15,
+"height": 0.22,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": 0.15,
+"height": 0.32,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": 0.15,
+"height": 0.42,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": 0.2,
+"height": 0.12,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": 0.2,
+"height": 0.22,
+"grips": "F+S"
+},
+{
+"wall": "xp",
+"along": 0.2,
+"height": 0.32,
+"grips": "F+S-S"
+},
+{
+"wall": "xp",
+"along": 0.2,
+"height": 0.42,
+"grips": "F+S-S"
+}
+]

@@ -1,30 +1,48 @@
-# 挂牌挂钩：在 Play2Perfect 上微调的一个灵巧手新任务
+# 灵巧手自定义任务：在 Play2Perfect 上微调
 
-> **English summary.** A new dexterous-manipulation task: *pick up a tag with a square hole, hang it on a wall hook, release it and back the hand away.* It is built on [Play2Perfect](https://github.com/kushal2000/play2perfect) (KUKA iiwa 14 + Sharpa hand, Isaac Lab) and finetuned from Play2Perfect's Stage-1 "play" policy. This repository contains:
+> **English summary.** Custom dexterous-manipulation tasks built on [Play2Perfect](https://github.com/kushal2000/play2perfect) (KUKA iiwa 14 + Sharpa hand, Isaac Lab), each finetuned from Play2Perfect's Stage-1 "play" policy. This is an unofficial extension, not affiliated with the Play2Perfect authors. It contains, for each task:
 >
-> - the new task assets and their registration;
-> - small opt-in patches to Play2Perfect's precise-assembly environment, which add a hook-appropriate retract check and reward;
-> - the evaluation and diagnosis scripts, with all evaluation results;
-> - an 8-lesson tutorial in Chinese that documents every design decision and experiment.
+> - the task assets and their registration;
+> - small opt-in patches to Play2Perfect's precise-assembly environment (all switches default off, verified bit-identical when off), plus an opt-in `player.sapg_block` switch for rl_games' player, so that evaluation and replay can use the SAPG leader block (the upstream player evaluates block 0 for all but one environment);
+> - the evaluation scripts and all results;
+> - the final policy;
+> - a step-by-step tutorial in Chinese.
+>
+> | Task | Final success |
+> |---|---|
+> | **Hang tag:** hang a holed tag on a wall hook, release, back away | 90.9% (upstream default evaluation, i.e. SAPG block 0) |
+> | **Shape sorter:** insert a square peg horizontally into a hole on one of three walls; uses symmetry-aware goals and a funnel curriculum | 96.6% (SAPG leader block; 92.4% with the upstream default) |
 
-![最终策略：抓起挂牌，套进挂钩，张开手往后、往上撤开，挂牌留在钩上](lessons/hang_tag/figures/ht5_rollout_hang_tag_hole3_l8_seed1.png)
+## 两个任务
 
-**最终结果**（第 8 课第 2000 轮，3 cm 孔，1024 个回合的确定性评估）：
+### 任务一：[挂牌挂钩](hang_tag/README.md)
 
-- 到挂好位 91.9%；
-- 撤离成功 **90.9%**：挂牌在钩上稳住 1 秒，手沿挂钩往后退开 12 cm 以上；
-- 挂上以后，98.9% 的回合都能成功撤离。
+抓起一个带方孔的挂牌，套到墙上的挂钩上，松手、往后撤开，挂牌要稳稳挂在钩上。
 
-## 这是什么
+<img src="lessons/hang_tag/figures/ht5_rollout_hang_tag_hole3_l8_seed1.png" width="720" alt="挂牌挂钩最终策略">
 
-一个灵巧手任务。机器人是 KUKA iiwa 14 机械臂加 Sharpa 五指手，要完成四步：
+- **最终结果：** 撤离成功 **90.9%**。挂牌在钩上稳住 1 秒、手往后退开 12 cm 以上才算成功。
+- **创新点：** 按"挂钩"这类任务重新设计撤离判据和奖励，开关都默认关闭：
+    - 目标从"一个点"换成"钩上的一段"；
+    - 要稳住 1 秒；
+    - 按"往后退"的方向量撤离距离；
+    - 奖励的软开关和封顶。
+- **方法：** 用数据找出了一个奖励漏洞并修好；用干预实验区分症状和病因。
 
-1. 从桌上抓起一个"挂牌"：一根手柄，头上一个带方孔的方框；
-2. 把方孔套进墙板上伸出的方形挂钩；
-3. 松手，把手往后撤开；
-4. 挂牌要稳稳挂在钩上。
+### 任务二：[形状配对](shape_sorter/README.md)
 
-任务和零件是我自己设计的。训练从 Play2Perfect 公开的 Stage-1 Play 预训练策略出发，在 Isaac Sim 里用 SAPG 微调。
+孔座随机贴在三面墙中的一面上，位置、高度也随机。手要把方柱水平插进去（每边间隙 1.5 mm，深 5 cm），再松手撤开。
+
+<img src="lessons/shape_sorter/figures/ss6_film_R7_ep4500_leader.png" width="720" alt="形状配对最终策略">
+
+- **最终结果：** 整个任务 **96.6%**（3 个随机种子，3070 局，用 SAPG 的领头组评估；用上游默认的评估方式是 92.4%，见下面"评估用的是 SAPG 的哪一组"）。
+- **对称性：** 方柱有 8 个等价姿态，目标是一组姿态，不是一个姿态。
+- **旋转角度的优化：** 按转角挑最近的等价目标，开局要转的角度中位数从 128° 降到 62°。不按关键点误差挑，因为 Play 的关键点共面，会把转 180° 当成很近。切换时有 10° 门槛，换目标不清零奖励记录，防止被刷分。
+- **漏斗形引导：** 用孔口倒角（8 → 4 → 2 mm → 原来的孔）做课程学习，把稀疏的插入奖励变成连续奖励。
+- **其他：**
+    - 撤离门槛按插入后的物理下垂量来定；
+    - 孔座在三面墙上随机出现；
+    - 训练时的观测和评估保持一致。
 
 ## 基于哪个开源项目
 
@@ -39,7 +57,7 @@ Play2Perfect 分两个阶段做强化学习：
 1. **Play（预训练）**：让灵巧手和各种随机物体"玩"；
 2. **微调**：在具体的精密装配任务上接着训。
 
-本项目就是第二阶段的一个新任务。
+本仓库的每个任务，都是第二阶段的一个新任务。
 
 ```bibtex
 @misc{lum2026play2perfectmattersdexterousplay,
@@ -60,158 +78,60 @@ Play2Perfect 分两个阶段做强化学习：
 | 内容 | 来源 |
 |---|---|
 | 训练框架：Play 环境、精密装配环境（PreciseAssembly）、奖励 / 观测 / 终止条件、训练入口 `train.py` | Play2Perfect `isaacsimenvs/` |
-| 评估函数。`ht4_zero_shot.py` 直接调用它们，评估规则和官方一致 | Play2Perfect `evaluation/eval_isaacsim.py` |
+| 评估函数（两个任务的评估脚本都直接调用，评估规则和官方一致） | Play2Perfect `evaluation/eval_isaacsim.py` |
 | 机器人模型：KUKA iiwa 14 + Sharpa 手的 URDF 和网格 | Play2Perfect `assets/urdf/kuka_sharpa_description/` |
-| Stage-1 Play 预训练策略（微调的起点） | Play2Perfect 发布的检查点 |
+| Stage-1 Play 预训练策略（两个任务微调的起点） | Play2Perfect 发布的检查点 |
 | PPO / SAPG 训练算法、SAPG 训练配置 `PreciseAssemblySAPG.yaml` | [rl_games](https://github.com/Denys88/rl_games)（MIT，Play2Perfect 内置）、[SAPG](https://sapg-rl.github.io/) |
 | 物理仿真 | NVIDIA Isaac Sim 5.1、Isaac Lab 2.3.2 |
-| 第 1、2 课的物理检查和"手够不够得着"的计算 | MuJoCo |
+| 两个任务第 1、2 课的物理检查、IK 可达性分析 | MuJoCo |
 
 ### 在开源代码上修改的部分（本仓库包含，标明出处）
 
 | 文件 | 怎么来的 |
 |---|---|
-| `play2perfect_overlay/isaacsimenvs/cfg/task/HangTag.yaml` | 复制上游的 `PreciseAssembly.yaml`，改了 8 行：任务名、挂钩位置的随机范围、初始位置噪声、资产路径 |
-| `play2perfect_overlay/isaacsimenvs/tasks/hang_tag/__init__.py` | 照上游 `precise_assembly` 的写法，注册新任务 ID `Isaacsimenvs-HangTag-Direct-v0`。环境类、配置类、训练配置都直接用上游的 |
-| `play2perfect_overlay/evaluation/problems/hang_tag/*.py` | 按上游 problem registry 的格式登记新物体和新任务，由 `ht2_register.py` 生成 |
-| `patches/01_register_hang_tag.patch` | 在上游的两个 `__init__.py` 里加 import，让新任务能被找到 |
-| `patches/02_retract_check_and_reward.patch` | 在上游 `precise_assembly_env.py` / `precise_assembly_env_cfg.py` 上加 7 个配置开关（见下面"创新点 3"）。**默认全关**，关着的时候走的就是上游原来的代码。第 8 课用同一个策略验证过：加补丁前后评估结果完全一样 |
-| `reference/isaacsimenvs/tasks/precise_assembly/*.py` | 上游的两个环境文件，打好 `patches/02` 以后的完整版本，只供阅读 |
-| `configs/*/config.yaml` | 每轮训练时 Hydra 自动存下的完整配置：`HangTag.yaml` 加上游的 `PreciseAssemblySAPG.yaml`，再加命令行改的几项 |
-| `patches/03_windows_fixes.patch` | Windows 兼容，可选：短文件名（避开 MAX_PATH 限制）；建符号链接失败时改用硬链接；先转换机器人 URDF、再转换物体（避开这台机器上 URDF 导入器偶发卡死） |
+| `play2perfect_overlay/isaacsimenvs/cfg/task/HangTag.yaml`、`ShapeSorter.yaml` | 复制上游的 `PreciseAssembly.yaml`，分别改了 8 行和 11 处，每处都有注释 |
+| `play2perfect_overlay/isaacsimenvs/tasks/{hang_tag,shape_sorter}/__init__.py` | 照上游 `precise_assembly` 的写法注册新任务 ID，环境类、配置类、训练配置都直接用上游的 |
+| `play2perfect_overlay/evaluation/problems/{hang_tag,shape_sorter}/*.py` | 按上游 problem registry 的格式登记新物体和新任务（脚本生成） |
+| `patches/01_register_tasks.patch` | 在上游的两个 `__init__.py` 里加 import，让两个新任务能被找到 |
+| `patches/02_precise_assembly_env.patch` | 在上游 `precise_assembly_env.py` / `precise_assembly_env_cfg.py` 上加配置开关。**默认全关**，关着的时候走的就是上游原来的代码，两个任务各自验证过加补丁前后结果逐位相同。挂牌用到的开关见 [hang_tag/奖励函数与训练环境.md](hang_tag/奖励函数与训练环境.md)，形状配对用到的见 [shape_sorter/奖励函数与训练环境.md](shape_sorter/奖励函数与训练环境.md) |
+| `patches/03_scene_utils.patch` | 上游 `scene_utils.py` 的两处改动：桌子 URDF 可以带多个碰撞体，取第一个当桌面（形状配对的"桌子 + 三面墙"需要）；先转换机器人 URDF、再转换物体（避开 Windows 上 URDF 导入器偶发卡死） |
+| `patches/04_windows_fixes.patch` | Windows 兼容，可选：短文件名（避开 MAX_PATH 限制）；建符号链接失败时改用硬链接 |
+| `patches/05_rl_games_player_sapg_block.patch` | 上游内置 rl_games 的 `common/player.py` 加一个设置 `player.sapg_block`：评估、回放时让所有环境都用 SAPG 的某一组（`5` = 领头组）。**默认关闭**，不设时和上游完全一样。为什么需要它，见下面的"评估用的是 SAPG 的哪一组" |
+| `reference/isaacsimenvs/tasks/...` | 打好补丁 02、03 的完整文件，只供阅读 |
+| `hang_tag/configs/`、`shape_sorter/configs/` | 每轮训练时 Hydra 自动存下的完整配置：任务 YAML 加上游的 `PreciseAssemblySAPG.yaml`，再加命令行改的几项 |
 
 ### 我自己做的部分（全部新写）
 
-- **任务设计和零件：**
-  - `lessons/hang_tag/hang_tag_design.py`：所有尺寸的唯一来源；
-  - `ht1_*`：生成 URDF，在 MuJoCo 里做物理检查；
-  - `ht2_*`：目标位姿、布局、登记；
-  - `ht3_*`：注册任务、冒烟测试。
-- **三个零件的 URDF：** `play2perfect_overlay/assets/urdf/hang_tag/`（`ht1_make_parts.py` 生成）。
-- **评估和诊断工具：** `ht4_zero_shot.py`、`ht5_after_training.py`、`ht6_compare_curves.py`、`lessons/plot_training.py`。
-- **发布工具：** `ht8_export_checkpoint.py`。把 131 MB 的 rl_games 存档精简到约 40 MB，只留网络权重，回放和接着微调都够用。
-- **全部实验结果：** `lessons/hang_tag/logs/`，包括评估结果 JSON、每次评估的摘要，以及每次训练之前写下的预测。
-- **8 课中文教程：** `lessons/hang_tag/挂牌挂钩_自定义任务教程.md`（另有 `.pdf`）。每个数字都是实际跑出来的。
-- **奖励函数与训练环境说明：** [docs/奖励函数与训练环境.md](docs/奖励函数与训练环境.md)。把整个奖励函数（上游部分加本项目改的撤离部分）和训练环境写在一处，不用读代码就能看懂策略在学什么。
+- **两个任务的设计和零件：** 各有一个"所有尺寸的唯一来源"（`lessons/hang_tag/hang_tag_design.py`、`lessons/shape_sorter/ss_design.py`），URDF 由脚本生成，放在 `play2perfect_overlay/assets/urdf/`。
+- **每课的脚本：** 物理检查、登记任务、冒烟测试、评估和诊断、拍图（`lessons/hang_tag/ht*`、`lessons/shape_sorter/ss*`）。
+- **全部实验结果：** 评估结果 JSON、每次评估的摘要、每次训练之前写下的预测（`lessons/*/logs/`）。
+- **两份中文教程：** 挂牌 8 课、形状配对 7 课（`lessons/*/` 下的 `.md` 和 `.pdf`），每个数字都是实际跑出来的。
+- **两个最终策略：** `checkpoints/`，用 `lessons/hang_tag/ht8_export_checkpoint.py` 从 131 MB 精简到 39 MB，评估结果和原始存档逐项相同。
 
-## 新任务和创新点
-
-### 1. 新任务：挂牌挂钩
-
-Play2Perfect 自带的 6 个任务都是"插进去"：销子插孔、梁插槽、拧螺丝、叉子插架子、插头插插座。挂牌挂钩是"挂上去"。
-
-**零件。**
-
-- 挂牌：手柄 15 × 2.5 × 2 cm，加一个 6 × 8 × 2 cm 的方框。方孔第 1–5 课是 4 × 4 cm，第 6 课起改成 3 × 3 cm。
-- 墙板：12 × 2 × 40 cm，伸出一根 2 × 2 × 12 cm 的方挂钩。
-
-尺寸、质量、惯量和两个目标位姿，全部从 `hang_tag_design.py` 这一个文件算出来。
-
-**流程**分三段：
-
-1. 先到预挂位：孔对准挂钩轴线，停在钩尖前 6 cm；
-2. 再到挂好位：沿挂钩往里 11 cm，方框上梁压在钩顶上；
-3. 最后松手撤离。
-
-**动手训练之前，先在 MuJoCo 里检查两件事：**
-
-- 放手以后，挂牌会不会自己挂正、会不会卡住。为此去掉了原先设计的 V 形槽。
-- 每回合开局时，手会不会插进墙里。据此重新设计了挂钩位置的随机范围。
-
-**和装配任务最大的物理区别：** 竖直方向，重力会把方框压在钩顶上；**沿挂钩方向却是自由的**，松手时挂牌停在哪，就一直停在哪。
-
-### 2. 从零样本到微调的完整流程和诊断
-
-- **零样本评估，加一个"隐形墙"对照实验。** 墙和挂钩看得见但没有碰撞时，Play 策略到挂好位的比例是 92.9%；换成真墙只有 47.4%。所以难点在接触，不在够不着。
-- **每个回合都记录卡在哪一步、挂牌相对挂钩在哪**（挂钩下面 / 已穿进 / 钩尖前……），微调前后可以对比。
-- **难度递进：** 4 cm 孔 → 3 cm 孔，间隙减半。
-
-### 3. 撤离阶段的重新设计（`patches/02`，开关默认全关）
-
-上游的撤离设计在装配任务里是合理的：
-
-- 判据：指尖离物体够远，加上物体离目标点 ≤ 7.5 mm，某一步满足就算成功；
-- 引导奖励：指尖距离 × 物体在不在位。
-
-用到挂钩上就出了问题。下表每一行都是先用数据找出来，再改掉的：
-
-| 问题（怎么发现的） | 改法 | 配置项 |
-|---|---|---|
-| 物体差一点没到位时，引导奖励一下变成 0（奖励"悬崖"） | 软开关：超出门槛越多，奖励越少 | `retract_reward_gate_soft` |
-| **奖励漏洞**：距离没封顶，策略学会把手甩到 1.5 m 外刷奖励（第 7 课第一轮） | 距离封顶 | `retract_reward_max_dist` |
-| 失败的回合里，挂牌其实都挂在钩上，只是沿挂钩差 7 mm：**"一个点"的目标不适合挂钩** | 目标从一个点换成钩上的一段：沿挂钩 −6 ~ +3 cm 不算误差，其余方向和角度照量 | `retract_axis`、`retract_slide_min`、`retract_slide_max` |
-| 成功只看一瞬间，挂牌晃着"路过"目标也算 | 条件要连续保持 1 秒 | `retract_hold_steps` |
-| 撤离只认距离不认方向，99% 的回合手是往下滑出去的 | 撤离距离和引导奖励都改成"沿挂钩往后退了多远"。相对挂牌量，攥着挂牌往后拖不算 | `retract_back_along_axis` |
-
-这几个开关不是只为这个任务写死的：凡是接收件有一根"自由轴"的（挂钩、横杆、滑轨），都能用。
-
-### 4. 方法上的几个结论（教程里有完整数据）
-
-- **先算奖励的上限，再上训练。** 每个状态最多能拿多少奖励，要在训练前算清楚（第 7 课）。
-- **症状不是病因。** 堵住"甩手"这个漏洞以后，失败一个都没少，是一次干预实验（第 7 课）。
-- **只看一瞬间的判据会多算成功。** 80.3%，对比要求稳住以后的 70.9%（第 7 课）。
-- **判据要跟着任务走。** 同一个策略，按"一个点"判是 80.3%，按"挂在钩上 + 稳住 1 秒"判是 94.9%（第 8 课）。
-
-## 结果
-
-都是真墙，每次评估 1024 个回合，去掉开局不稳定的，有效约 945 个。每一课的"撤离成功"判据不一样，列在最后一列。
-
-| 阶段 | 起点 | 训练 | 到挂好位 | 撤离成功 | 撤离判据 |
-|---|---|---|---|---|---|
-| 第 4 课：零样本（4 cm 孔） | Play 预训练 | 不训练 | 47.4% | 0% | 指尖 > 10 cm + 点误差 ≤ 7.5 mm |
-| 第 5 课（4 cm 孔） | Play 预训练 | 2000 轮，约 66 分钟 | 88.3% | 65.9% | 同上 |
-| 第 6 课（3 cm 孔） | Play 预训练 | 2000 轮，约 59 分钟 | 92.6% | 75.1% | 同上 |
-| 第 7 课第一轮 | 第 6 课 | 2000 轮，约 61 分钟 | 93.8% | 71.5% | 指尖 > 20 cm + 点误差 |
-| 第 7 课第二轮 | 第 6 课 | 3000 轮，约 70 分钟 | 95.0% | 80.3% | 同上 |
-| 第 7 课第二轮，按"挂在钩上 + 稳住"重评 | — | — | 95.0% | 94.9% | 指尖 > 20 cm + 钩上一段 + 1 秒 |
-| 第 7 课第二轮，按第 8 课完整判据重评 | — | — | 95.1% | 0.0% | 往后退 > 12 cm + 钩上一段 + 1 秒 |
-| **第 8 课（最终）** | 第 7 课第二轮 | 2000 轮，约 66 分钟 | **91.9%** | **90.9%** | 往后退 > 12 cm + 钩上一段 + 1 秒 |
-
-第 8 课的几个细节：
-
-- **学得很快。** 训到第 125 轮，撤离成功就有 92.3%，之后一直在 91–93% 之间。
-- **撤法变了。** 撤离时"手腕往下挪的比往后挪的多"的回合，从 99.1% 降到 0%。现在是张开手，往后、往上撤，用时 2.1 s，含 1 秒"稳住"。
-- **代价是到挂好位少了一点。** 从 95.1% 降到 91.9%，多出来的是挂牌没推到子目标 2 的 15 mm 门槛。
-- 完整数据见教程 8.7 节和 `lessons/hang_tag/logs/ht8_after_training.txt`。
-
-硬件和软件：RTX 5070（12 GB）、Windows 11、Isaac Sim 5.1、Isaac Lab 2.3.2，3072 个并行环境。
-
-## 文件结构
+## 仓库结构
 
 ```
-play2perfect-hang-tag/
-├── README.md
+├── README.md                       # 本文件：总览、来源、安装
 ├── LICENSE                         # MIT（本项目自己的代码）
 ├── THIRD_PARTY_NOTICES.md          # 上游许可证和来源
-├── play2perfect_overlay/           # 新文件，按相对路径复制进 Play2Perfect 仓库
-│   ├── assets/urdf/hang_tag/       #   挂牌（4 cm / 3 cm 孔）、墙板 + 挂钩的 URDF
-│   ├── evaluation/problems/hang_tag/
-│   └── isaacsimenvs/{cfg/task/HangTag.yaml, tasks/hang_tag/__init__.py}
-├── patches/                        # 对上游文件的改动（git apply）
-│   ├── 01_register_hang_tag.patch
-│   ├── 02_retract_check_and_reward.patch
-│   └── 03_windows_fixes.patch      #   可选，只在 Windows 上需要
-├── docs/
-│   └── 奖励函数与训练环境.md         # 环境、完整奖励函数、撤离判据的演变，每项标明出处
-├── configs/                        # 每轮训练 Hydra 存下的完整配置（环境 + 算法参数）
-│   ├── README.md                   #   哪个文件夹对应哪一课、从哪个策略出发、结果
-│   └── l5_hole4cm/ … l8_final/     #   config.yaml + overrides.yaml
-├── reference/                      # 打好 patches/02 的完整环境文件，只供阅读
-│   └── isaacsimenvs/tasks/precise_assembly/{precise_assembly_env.py, precise_assembly_env_cfg.py}
+├── hang_tag/                       # 任务一：挂牌挂钩
+│   ├── README.md                   #   任务说明、创新点、结果、训练/评估/回放命令
+│   ├── 奖励函数与训练环境.md
+│   └── configs/                    #   5 轮训练的完整配置
+├── shape_sorter/                   # 任务二：形状配对
+│   ├── README.md
+│   ├── 奖励函数与训练环境.md
+│   └── configs/                    #   10 轮训练的完整配置
 ├── checkpoints/
-│   └── hang_tag_l8_ep2000.pth      # 最终策略（第 8 课第 2000 轮，精简版 39 MB）
-└── lessons/
-    ├── _p2p_import.py              # 不启动 Isaac Sim，按路径加载仓库里的纯 Python 模块
-    ├── plot_training.py            # 画训练曲线
-    ├── view_robot_mujoco.py        # 把机器人 URDF 转成 MuJoCo（第 1、2 课用）
-    ├── figures/                    # 训练曲线
-    └── hang_tag/
-        ├── 挂牌挂钩_自定义任务教程.md / .pdf
-        ├── hang_tag_design.py      # 所有尺寸的唯一来源
-        ├── ht1_* … ht6_*.py        # 每课的脚本
-        ├── *_output.txt            # 脚本的输出（第 1–4 课）
-        ├── figures/                # 教程里的图
-        └── logs/                   # 评估结果 JSON、摘要、训练前的预测
+│   ├── hang_tag_l8_ep2000.pth      # 挂牌最终策略（39 MB）
+│   └── shape_sorter_l7_ep4500.pth  # 形状配对最终策略（39 MB）
+├── play2perfect_overlay/           # 新文件，按相对路径复制进 Play2Perfect 仓库（两个任务的 URDF、登记、配置、任务 ID）
+├── patches/                        # 对上游文件的改动（git apply）
+├── reference/                      # 打好补丁的完整文件，只供阅读
+└── lessons/                        # 两个任务的教程、脚本、图、评估结果
+    ├── _p2p_import.py、plot_training.py、view_robot_mujoco.py   # 两个任务共用的小工具
+    ├── hang_tag/
+    └── shape_sorter/
 ```
 
 ## 怎么复现
@@ -227,10 +147,10 @@ play2perfect-hang-tag/
 本仓库只放本项目自己的东西，以及对上游的改动。上游的代码、机器人模型、Play 预训练策略、Isaac Sim 都不放进来，原因：
 
 - **上游代码：** 放进来就变成一个分叉版本，以后上游更新了合不回去。现在固定在提交 `f67ef45` 上，配上补丁就能精确还原。
-- **Play 预训练策略：** 由上游作者在 Hugging Face 发布。从原处下载，来源最清楚，也不会和他们的更新脱节。
+- **Play 预训练策略：** 由上游作者在 Hugging Face 发布，从原处下载来源最清楚。
 - **Isaac Sim：** NVIDIA 的软件，有几十 GB，只能按 NVIDIA 的方式安装。
 
-下面假设 Play2Perfect 在 `D:\play2perfect`，本仓库在 `D:\play2perfect-hang-tag`，用 PowerShell。只想回放的话，第 1 步可以跳过"下载 Play 预训练策略"那条命令，第 4 步训练也可以跳过。
+下面假设 Play2Perfect 在 `D:\play2perfect`，本仓库在 `D:\play2perfect-hang-tag`，用 PowerShell。只想回放的话，第 1 步可以跳过"下载 Play 预训练策略"那条命令。
 
 **1. 装 Play2Perfect，切到本项目用的版本，下载 Play 预训练策略。** 安装 Isaac Sim / Isaac Lab，按上游的 [docs/isaacsim_installation.md](https://github.com/kushal2000/play2perfect/blob/main/docs/isaacsim_installation.md) 做，环境是 `.venv_isaacsim`。
 
@@ -246,81 +166,44 @@ git -C D:\play2perfect checkout f67ef457e0929c3d0a87f597fbdf8ce583b9432b
 Set-Location D:\play2perfect; & D:\play2perfect\.venv_isaacsim\Scripts\python.exe D:\play2perfect\download_checkpoints.py --what play
 ```
 
-**2. 加入新任务。**
+**2. 加入两个新任务。**
 
 ```powershell
 Copy-Item -Recurse -Force D:\play2perfect-hang-tag\play2perfect_overlay\* D:\play2perfect\
 ```
 
 ```powershell
-git -C D:\play2perfect apply D:\play2perfect-hang-tag\patches\01_register_hang_tag.patch D:\play2perfect-hang-tag\patches\02_retract_check_and_reward.patch
+git -C D:\play2perfect apply D:\play2perfect-hang-tag\patches\01_register_tasks.patch D:\play2perfect-hang-tag\patches\02_precise_assembly_env.patch D:\play2perfect-hang-tag\patches\03_scene_utils.patch D:\play2perfect-hang-tag\patches\05_rl_games_player_sapg_block.patch
 ```
 
-在 Windows 上再加上第 3 个补丁：
+在 Windows 上再加上第 4 个补丁：
 
 ```powershell
-git -C D:\play2perfect apply D:\play2perfect-hang-tag\patches\03_windows_fixes.patch
+git -C D:\play2perfect apply D:\play2perfect-hang-tag\patches\04_windows_fixes.patch
 ```
 
-**3. 关于路径。** 脚本里写死了 `D:\play2perfect`。如果 Play2Perfect 放在别处，要把下面这些文件里的 `D:\play2perfect` 全部替换掉：
+**3. 关于路径。**
 
-- `lessons/_p2p_import.py`、`plot_training.py`、`view_robot_mujoco.py`
-- `lessons/hang_tag/` 下的 `ht1_make_parts.py`、`ht2_layout.py`、`ht2_poses.py`、`ht2_register.py`、`ht3_make_task.py`、`ht3_smoke_test.py`、`ht4_zero_shot.py`、`ht5_after_training.py`、`ht6_compare_curves.py`
+- `lessons/` 下的脚本里写死了 `D:\play2perfect`。Play2Perfect 放在别处的话，用编辑器在 `lessons/` 文件夹里把 `D:\play2perfect` 全部替换掉。`lessons` 文件夹本身放在哪都行。
+- 在 Windows 上运行要设 `PYTHONUTF8=1`，各任务 README 里的命令已经带上了。
+- 两个任务第 1、2 课有几个 MuJoCo 脚本（可达性、布局、预览）要用机器人的 MuJoCo 模型，先运行一次 `lessons\view_robot_mujoco.py --save` 生成。
 
-`lessons` 文件夹本身放在哪都行。另外两点：
+**4. 各任务的训练、评估、回放命令**，见 [hang_tag/README.md](hang_tag/README.md) 和 [shape_sorter/README.md](shape_sorter/README.md)。
 
-- 在 Windows 上运行要设 `PYTHONUTF8=1`，下面的命令里已经带上了。
-- 第 1、2 课的 MuJoCo 脚本要用机器人的 MuJoCo 模型，先运行一次 `lessons\view_robot_mujoco.py --save` 生成。
+## 评估用的是 SAPG 的哪一组
 
-**4. 训练。** 3 cm 孔，三段接力，每段从上一段最后一个存档接着训。存档在 `D:\play2perfect\outputs\<日期>\<时间>\<name>\nn\` 下，每次训练最后一个存档的文件名里，`rew` 后面是两个下划线。
+Play2Perfect 用 SAPG 训练：3072 个环境分成 6 组，每组 512 个，共用一个网络，但每组有自己的"身份向量"（32 个数，接在观测后面送进网络）和自己的动作噪声大小。前 5 组是"跟随组"，带熵奖励，负责多探索；最后一组是"领头组"，没有熵奖励，还会拿跟随组的数据来训练。部署时该用的是领头组。
 
-第 6 课：从 Play 预训练策略出发，2000 轮：
+上游的评估和回放（`rl_games/common/player.py`）给每个环境分配的组号是 `linspace(50, 0, 环境数)`，而网络只认 50、40、30、20、10、0 这 6 个组号，对不上的一律退回第 0 组。结果 1024 个环境里，1023 个用的是**第 0 组**（探索最多的跟随组），只有最后 1 个是领头组。上游自带的 `eval_isaacsim.py` 和 `train.py --test` 都是这样。
 
-```powershell
-Set-Location D:\play2perfect; $env:PYTHONUTF8 = "1"; & D:\play2perfect\.venv_isaacsim\Scripts\python.exe D:\play2perfect\isaacsimenvs\train.py --task Isaacsimenvs-HangTag-Direct-v0 --agent rl_games_sapg_cfg_entry_point --checkpoint D:\play2perfect\pretrained_policy\model.pth --checkpoint_load_mode weights --headless env.precise_assembly.problem=hang_tag_hole3 env.scene.num_envs=3072 agent.params.config.expl_coef_block_size=512 agent.params.config.minibatch_size=24576 agent.params.config.central_value_config.minibatch_size=24576 agent.params.config.save_frequency=250 agent.params.config.max_epochs=2000 agent.params.config.name=0_finetune_hangtag_hole3
-```
-
-第 7 课第二轮：从第 6 课第 2000 轮出发，3000 轮。把 `<第 6 课存档>` 换成上一步最后一个存档的完整路径：
-
-```powershell
-Set-Location D:\play2perfect; $env:PYTHONUTF8 = "1"; & D:\play2perfect\.venv_isaacsim\Scripts\python.exe D:\play2perfect\isaacsimenvs\train.py --task Isaacsimenvs-HangTag-Direct-v0 --agent rl_games_sapg_cfg_entry_point --checkpoint <第 6 课存档> --checkpoint_load_mode weights --headless env.precise_assembly.problem=hang_tag_hole3 env.precise_assembly.retract_distance_threshold=0.2 env.precise_assembly.retract_reward_scale=50.0 env.precise_assembly.retract_reward_gate_soft=0.005 env.precise_assembly.retract_reward_max_dist=0.2 env.scene.num_envs=3072 agent.params.config.expl_coef_block_size=512 agent.params.config.minibatch_size=24576 agent.params.config.central_value_config.minibatch_size=24576 agent.params.config.save_frequency=125 agent.params.config.max_epochs=3000 agent.params.config.name=0_finetune_hangtag_retract20_cap
-```
-
-第 8 课：从第 7 课第二轮第 3000 轮出发，2000 轮：
-
-```powershell
-Set-Location D:\play2perfect; $env:PYTHONUTF8 = "1"; & D:\play2perfect\.venv_isaacsim\Scripts\python.exe D:\play2perfect\isaacsimenvs\train.py --task Isaacsimenvs-HangTag-Direct-v0 --agent rl_games_sapg_cfg_entry_point --checkpoint <第 7 课第二轮存档> --checkpoint_load_mode weights --headless env.precise_assembly.problem=hang_tag_hole3 env.precise_assembly.retract_distance_threshold=0.12 env.precise_assembly.retract_reward_scale=50.0 env.precise_assembly.retract_reward_gate_soft=0.005 env.precise_assembly.retract_reward_max_dist=0.12 env.precise_assembly.retract_axis=y env.precise_assembly.retract_slide_min=-0.06 env.precise_assembly.retract_slide_max=0.03 env.precise_assembly.retract_back_along_axis=True env.precise_assembly.retract_hold_steps=60 env.scene.num_envs=3072 agent.params.config.expl_coef_block_size=512 agent.params.config.minibatch_size=24576 agent.params.config.central_value_config.minibatch_size=24576 agent.params.config.save_frequency=125 agent.params.config.max_epochs=2000 agent.params.config.name=0_finetune_hangtag_l8
-```
-
-**5. 评估。** 按第 8 课的判据评估，1024 个回合，约 3 分钟：
-
-```powershell
-& D:\play2perfect\.venv_isaacsim\Scripts\python.exe D:\play2perfect-hang-tag\lessons\hang_tag\ht4_zero_shot.py --variants wall --problem hang_tag_hole3 --retract_dist 0.12 --slide --back --hold 1 --checkpoint <存档> --tag my_eval
-```
-
-**6. 直接用训练好的策略。** `checkpoints/hang_tag_l8_ep2000.pth` 是第 8 课第 2000 轮的策略，已精简到 39 MB（只留网络权重，用 `ht8_export_checkpoint.py` 导出）。它和原始存档评估出来的结果一模一样。
-
-在 Isaac Sim 窗口里回放（4 套桌子；后面几个 `env.precise_assembly.*` 参数要和训练时一样，回合才会在同样的时刻算成功、重开）：
-
-```powershell
-Set-Location D:\play2perfect; $env:PYTHONUTF8 = "1"; & D:\play2perfect\.venv_isaacsim\Scripts\python.exe D:\play2perfect\isaacsimenvs\train.py --task Isaacsimenvs-HangTag-Direct-v0 --agent rl_games_sapg_cfg_entry_point --test --checkpoint D:\play2perfect-hang-tag\checkpoints\hang_tag_l8_ep2000.pth '--kit_args=--/app/vulkan=false' env.scene.num_envs=4 agent.params.config.player.deterministic=True env.precise_assembly.problem=hang_tag_hole3 env.precise_assembly.retract_distance_threshold=0.12 env.precise_assembly.retract_axis=y env.precise_assembly.retract_slide_min=-0.06 env.precise_assembly.retract_slide_max=0.03 env.precise_assembly.retract_back_along_axis=True env.precise_assembly.retract_hold_steps=60
-```
-
-评估（1024 个回合，约 3 分钟，结果存到 `lessons\hang_tag\logs\`）：
-
-```powershell
-& D:\play2perfect\.venv_isaacsim\Scripts\python.exe D:\play2perfect-hang-tag\lessons\hang_tag\ht4_zero_shot.py --variants wall --problem hang_tag_hole3 --retract_dist 0.12 --slide --back --hold 1 --checkpoint D:\play2perfect-hang-tag\checkpoints\hang_tag_l8_ep2000.pth --tag final
-```
-
-拍一组关键时刻的图（约 1 分钟，存到 `lessons\hang_tag\figures\`）：
-
-```powershell
-& D:\play2perfect\.venv_isaacsim\Scripts\python.exe D:\play2perfect-hang-tag\lessons\hang_tag\ht4_zero_shot.py --film --problem hang_tag_hole3 --retract_dist 0.12 --slide --back --hold 1 --checkpoint D:\play2perfect-hang-tag\checkpoints\hang_tag_l8_ep2000.pth --tag final_seed1 --seed 1
-```
+- 补丁 05 加了 `player.sapg_block`：评估脚本里写 `--set agent.params.config.player.sapg_block=5`，`train.py --test` 里写 `+agent.params.config.player.sapg_block=5`（这是配置里原本没有的新键，Hydra 要求加 `+`）。启动时终端会打印 `[sapg_block] all N envs use SAPG block 5 (id 0.0)`。
+- 形状配对的最终结果用领头组重新评过，见 [shape_sorter/README.md](shape_sorter/README.md)；评估时同样只用平均动作、不加噪声，两组的平均动作也不一样。
+- 挂牌任务的 90.9% 是在发现这个问题之前评的，用的是第 0 组（也就是上游默认的评估方式），没有用领头组重评。
 
 ## 已知问题
 
-- **Isaac Sim 偶发卡死。** 在这台 Windows 机器上，Isaac Sim 导入机器人 URDF 时偶尔会卡死：Kit 日志不再更新，一个 CPU 核一直满载。`patches/03` 降低了出现的概率，但评估时还是遇到过一次，结束进程重跑就好。
+- **Isaac Sim 偶发卡死。** 在这台 Windows 机器上，Isaac Sim 导入机器人 URDF 时偶尔会卡死：Kit 日志不再更新，一个 CPU 核一直满载。`patches/03` 降低了出现的概率，但评估时还是遇到过几次，结束进程重跑就好。
+- **在线资源偶尔下载失败。** Isaac Lab 启动时要从 NVIDIA 服务器下载地面模型，网络不通时这一次评估会失败，重跑就好。
 - **窗口回放要换图形接口。** 显卡驱动 610.88 下，打开 Isaac Sim 窗口要加 `'--kit_args=--/app/vulkan=false'`，改用 D3D12。
 - **存档路径写错不会报错。** `train.py --test` 的 `--checkpoint` 文件不存在时，rl_games 会悄悄跳过加载，手一动不动。正常加载时，终端会打印一行 `=> loading checkpoint`。
 

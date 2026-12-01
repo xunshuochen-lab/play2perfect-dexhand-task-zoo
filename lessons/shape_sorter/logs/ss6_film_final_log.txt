@@ -1,0 +1,157 @@
+﻿python.exe : Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+At line:1 char:443
++ ... ).FullName; & D:\play2perfect\.venv_isaacsim\Scripts\python.exe D:\ro ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Gym has been un... functionality.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and req
+uest that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[WARN][AppLauncher]: There are no arguments attached to the ArgumentParser object. If you have your own arguments, please load your own arguments before calling the `AppLauncher.add_app_launcher_args` method. This allows the method to check the validity of the arguments and perform checks for argument names.
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: D:\IsaacLab\apps\isaaclab.python.headless.rendering.kit
+[INFO]: Parsing configuration from: isaacsimenvs.tasks.precise_assembly.precise_assembly_env_cfg:PreciseAssemblyEnvCfg
+
+[36m======================================================================================================================[0m
+[36m[1m[INFO][IsaacLab]: Logging to file: C:\Users\ADMINI~1\AppData\Local\Temp\isaaclab\logs\isaaclab_2026-11-30_20-20-58.log[0m
+[36m======================================================================================================================[0m
+
+[33m20:20:58 [simulation_context.py] WARNING: The `enable_external_forces_every_iteration` parameter in the PhysxCfg is set to False. If you are experiencing noisy velocities, consider enabling this flag. You may need to slightly increase the number of velocity iterations (setting it to 1 or 2 rather than 0), together with this flag, to improve the accuracy of velocity updates.[0m
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : None
+	Physics step-size     : 0.00833333333
+	Rendering step-size   : 0.01666666666
+	Environment step-size : 0.01666666666
+[scene_utils][+0.00s] peg-in-hole setup start num_envs=32
+Loading user config located at: 'd:/conda_envs/t800_isaaclab/lib/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: d:/conda_envs/t800_isaaclab/lib/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261130_202026.log
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 610.88        | Graphics API: D3D12
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 5070          | Yes: 0 |     | 11944   MB | 10de      | ee1d0100.. |
+|     |                                  |        |     |            | 2f04      | 0          |
+|     |                                  |        |     |            | 1         |            |
+|=============================================================================================|
+| OS: Windows 11 Pro, Version: 10.0 (25H2), Build: 26200, Kernel: 10.0.26100.8875
+| Processor: Intel(R) Core(TM) i7-14790F
+| Cores: 16 | Logical Cores: 24
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 32606 | Free Memory: 18601
+| Total Page/Swap (MB): 65374 | Free Page/Swap: 41638
+|---------------------------------------------------------------------------------------------|
+2026-11-30T12:20:31Z [4,234ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-11-30T12:20:31Z [4,263ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-11-30T12:20:36Z [10,065ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-11-30T12:20:37Z [10,402ms] [Warning] [omni.graph.core.plugin] Found duplicate of category 'Replicator' - was 'Annotators', adding 'Fabric Reader'
+2026-11-30T12:20:37Z [10,402ms] [Warning] [omni.graph.core.plugin] Category 'Replicator' not accepted on node type 'omni.replicator.core.FabricReader' in extension 'omni.replicator.core'
+2026-11-30T12:20:37Z [10,404ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-11-30T12:20:54Z [27,296ms] [Warning] [omni.fabric.plugin] Warning: attribute viewportHandle not found for bucket id 7
+
+2026-11-30T12:20:58Z [31,622ms] [Warning] [isaaclab.envs.direct_rl_env] Seed not set for the environment. The environment creation may not be deterministic.
+2026-11-30T12:21:00Z [33,222ms] [Warning] [isaacsim.asset.importer.urdf] DEPRECATION WARNING: Merging bodies with inertia is deprecated. This will be removed in a future release.
+2026-11-30T12:21:00Z [33,222ms] [Warning] [isaacsim.asset.importer.urdf] link left_thumb_fingertip has body properties (mass, inertia, or collisions) and is being merged into left_thumb_elastomer
+2026-11-30T12:21:00Z [33,222ms] [Warning] [isaacsim.asset.importer.urdf] DEPRECATION WARNING: Merging bodies with inertia is deprecated. This will be removed in a future release.
+2026-11-30T12:21:00Z [33,222ms] [Warning] [isaacsim.asset.importer.urdf] link left_thumb_elastomer has body properties (mass, inertia, or collisions) and is being merged into left_thumb_DP
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] DEPRECATION WARNING: Merging bodies with inertia is deprecated. This will be removed in a future release.
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] link left_index_f[scene_utils][+3.89s] converted object/hole/table URDFs
+[scene_utils][+4.67s] spawned robot/table/hole/object/goalviz
+[scene_utils][+5.70s] registered assets with scene
+[INFO]: Time taken for scene creation : 5.715663 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 32
+	Environment spacing   : 2.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : False
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 3.474777 seconds
+[INFO]: Completed setting up the environment...
+[scene_utils][+0.01s] applied PhysX material properties
+[PreciseAssemblyEnv] problem=shape_sorter_square object=square_peg goals=2 (prelude=0, tail=2) goal_mode=preInsertAndFinal random_goal_fraction=0.0 insertion_success_tolerance=0.01
+[INFO]: Parsing configuration from: D:\play2perfect\isaacsimenvs\cfg\train\PreciseAssemblySAPG.yaml
+self.seed = 42
+[BasePlayer] Creating regular env:  rlgpu
+{'observation_space': Box(-10.0, 10.0, (140,), float32), 'action_space': Box(-1.0, 1.0, (29,), float32), 'agents': 1, 'value_size': 1}
+build mlp: 1024
+RunningMeanStd:  (1,)
+RunningMeanStd:  (140,)
+=> loading checkpoint 'D:\play2perfect\outputs\2026-11-30\14-43-51\0_finetune_shapesorter_ch0_clean_r2\nn\last_0_finetune_shapesorter_ch0_clean_r2_ep_2000_rew__6229.6294_.pth'
+[33m20:21:08 [rigid_object.py] WARNING: The function 'set_external_force_and_torque' will be deprecated in a future release. Please use 'permanent_wrench_composer.set_forces_and_torques' instead.[0m
+[ss6]   第 4 套（x+ 侧墙）第 54 步：举起来
+[33m20:21:16 [rigid_object.py] WARNING: The function 'set_external_force_and_torque' will be deprecated in a future release. Please use 'permanent_wrench_composer.set_forces_and_torques' instead.[0m
+[ss6]   第 3 套（x- 侧墙）第 61 步：举起来
+ingertip has body properties (mass, inertia, or collisions) and is being merged into left_index_elastomer
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] DEPRECATION WARNING: Merging bodies with inertia is deprecated. This will be removed in a future release.
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] link left_index_elastomer has body properties (mass, inertia, or collisions) and is being merged into left_index_DP
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] DEPRECATION WARNING: Merging bodies with inertia is deprecated. This will be removed in a future release.
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] link left_middle_fingertip has body properties (mass, inertia, or collisions) and is being merged into left_middle_elastomer
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] DEPRECATION WARNING: Merging bodies with inertia is deprecated. This will be removed in a future release.
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] link left_middle_elastomer has body properties (mass, inertia, or collisions) and is being merged into left_middle_DP
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] DEPRECATION WARNING: Merging bodies with inertia is deprecated. This will be removed in a future release.
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] link left_ring_fingertip has body properties (mass, inertia, or collisions) and is being merged into left_ring_elastomer
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] DEPRECATION WARNING: Merging bodies with inertia is deprecated. This will be removed in a future release.
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] link left_ring_elastomer has body properties (mass, inertia, or collisions) and is being merged into left_ring_DP
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] DEPRECATION WARNING: Merging bodies with inertia is deprecated. This will be removed in a future release.
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] link left_pinky_fingertip has body properties (mass, inertia, or collisions) and is being merged into left_pinky_elastomer
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] DEPRECATION WARNING: Merging bodies with inertia is deprecated. This will be removed in a future release.
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] link left_pinky_elastomer has body properties (mass, inertia, or collisions) and is being merged into left_pinky_DP
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] DEPRECATION WARNING: Merging bodies with inertia is deprecated. This will be removed in a future release.
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] link left_hand_C_MC has body properties (mass, inertia, or collisions) and is being merged into sharpa_mount
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] DEPRECATION WARNING: Merging bodies with inertia is deprecated. This will be removed in a future release.
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] link sharpa_mount has body properties (mass, inertia, or collisions) and is being merged into iiwa14_link_ee
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] DEPRECATION WARNING: Merging bodies with inertia is deprecated. This will be removed in a future release.
+2026-11-30T12:21:00Z [33,223ms] [Warning] [isaacsim.asset.importer.urdf] link iiwa14_link_ee has body properties (mass, inertia, or collisions) and is being merged into iiwa14_link_7
+2026-11-30T12:21:15Z [48,870ms] [Warning] [omni.syntheticdata.plugin] OgnSdPostRenderVarToHost : rendervar copy from texture directly to host buffer is counter-performant. Please use copy from texture to device buffer first.
+2026-11-30T12:21:18Z [51,310ms] [Warning] [carb] Client gpu.foundation.plugin has ac[ss6]   第 6 套（x- 侧墙）第 68 步：举起来
+[ss6]   第 6 套（x- 侧墙）第 88 步：到预插位
+[ss6]   第 0 套（x+ 侧墙）第 88 步：举起来
+[ss6]   第 4 套（x+ 侧墙）第 90 步：到预插位
+[ss6]   第 2 套（x+ 侧墙）第 91 步：举起来
+[33m20:21:21 [rigid_object.py] WARNING: The function 'set_external_force_and_torque' will be deprecated in a future release. Please use 'permanent_wrench_composer.set_forces_and_torques' instead.[0m
+[ss6]   第 10 套（后墙）第 94 步：举起来
+[ss6]   第 1 套（x- 侧墙）第 99 步：举起来
+[ss6]   第 3 套（x- 侧墙）第 99 步：到预插位
+[ss6]   第 6 套（x- 侧墙）第 115 步：插好
+[ss6]   第 0 套（x+ 侧墙）第 121 步：到预插位
+[ss6]   第 5 套（后墙）第 125 步：举起来
+[33m20:21:27 [rigid_object.py] WARNING: The function 'set_external_force_and_torque' will be deprecated in a future release. Please use 'permanent_wrench_composer.set_forces_and_torques' instead.[0m
+[ss6]   第 4 套（x+ 侧墙）第 128 步：插好
+[ss6]   第 2 套（x+ 侧墙）第 132 步：到预插位
+[ss6]   第 5 套（后墙）第 136 步：到预插位
+[ss6]   第 3 套（x- 侧墙）第 140 步：插好
+[ss6]   第 11 套（后墙）第 154 步：举起来
+[ss6]   第 10 套（后墙）第 157 步：到预插位
+[ss6]   第 6 套（x- 侧墙）第 157 步：松手撤开（保持中）
+[33m20:21:32 [rigid_object.py] WARNING: The function 'set_external_force_and_torque' will be deprecated in a future release. Please use 'permanent_wrench_composer.set_forces_and_torques' instead.[0m
+[ss6]   第 0 套（x+ 侧墙）第 160 步：插好
+[ss6]   第 4 套（x+ 侧墙）第 169 步：松手撤开（保持中）
+[ss6]   第 2 套（x+ 侧墙）第 173 步：插好
+[ss6]   第 3 套（x- 侧墙）第 174 步：松手撤开（保持中）
+[ss6]   第 5 套（后墙）第 181 步：插好
+[ss6]   第 1 套（x- 侧墙）第 183 步：到预插位
+[33m20:21:38 [rigid_object.py] WARNING: The function 'set_external_force_and_torque' will be deprecated in a future release. Please use 'permanent_wrench_composer.set_forces_and_torques' instead.[0m
+[ss6]   第 0 套（x+ 侧墙）第 202 步：松手撤开（保持中）
+[ss6]   第 10 套（后墙）第 208 步：插好
+[ss6]   第 11 套（后墙）第 216 步：到预插位
+[ss6]   第 2 套（x+ 侧墙）第 216 步：松手撤开（保持中）
+[ss6]   第 5 套（后墙）第 223 步：松手撤开（保持中）
+[33m20:21:43 [rigid_object.py] WARNING: The function 'set_external_force_and_torque' will be deprecated in a future release. Please use 'permanent_wrench_composer.set_forces_and_torques' instead.[0m
+[ss6]   第 10 套（后墙）第 253 步：松手撤开（保持中）
+[ss6]   第 11 套（后墙）第 268 步：插好
+[ss6]   第 11 套（后墙）第 309 步：松手撤开（保持中）
+[33m20:21:48 [rigid_object.py] WARNING: The function 'set_external_force_and_torque' will be deprecated in a future release. Please use 'permanent_wrench_composer.set_forces_and_torques' instead.[0m
+[33m20:21:53 [rigid_object.py] WARNING: The function 'set_external_force_and_torque' will be deprecated in a future release. Please use 'permanent_wrench_composer.set_forces_and_torques' instead.[0m
+[33m20:21:58 [rigid_object.py] WARNING: The function 'set_external_force_and_torque' will be deprecated in a future release. Please use 'permanent_wrench_composer.set_forces_and_torques' instead.[0m
+[33m20:22:03 [rigid_object.py] WARNING: The function 'set_external_force_and_torque' will be deprecated in a future release. Please use 'permanent_wrench_composer.set_forces_and_torques' instead.[0m
+[ss6] 后墙：跟拍的 3 套走到第 [4, 4, 4] 步，用第 5 套
+[ss6] x- 侧墙：跟拍的 3 套走到第 [2, 4, 4] 步，用第 3 套
+[ss6] x+ 侧墙：跟拍的 3 套走到第 [4, 4, 4] 步，用第 0 套
+[ss3]     已保存 D:\robot_twin\play2perfect_lessons\shape_sorter\figures\ss6_film_final.png
+quired [gpu::unstable::IMemoryBudgetManagerFactory v0.1] 100 times. Consider accessing this interface with carb::getCachedInterface() (Performance warning)

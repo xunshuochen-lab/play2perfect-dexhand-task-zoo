@@ -1,0 +1,13 @@
+[写入] D:\play2perfect\evaluation\problems\shape_sorter\__init__.py
+[写入] D:\play2perfect\evaluation\problems\shape_sorter\objects.py
+[写入] D:\play2perfect\evaluation\problems\shape_sorter\problems.py
+[修改] D:\play2perfect\evaluation\problems\__init__.py：已追加
+
+[验证] 新开一个 Python 进程，像环境一样导入任务表：
+任务表里有 shape_sorter_square：子目标数 2
+  子目标 0: 位置 (0.12, 0.0, 0.0)  四元数 xyzw (0.0, 1.0, 0.0, 0.0)
+  子目标 1: 位置 (0.07, 0.0, 0.0)  四元数 xyzw (0.0, 1.0, 0.0, 0.0)
+  接收件 URDF： urdf/shape_sorter/hole_plaque/hole_plaque.urdf 存在
+  物体 URDF： D:\play2perfect\assets\urdf\shape_sorter\square_peg\square_peg.urdf 存在
+  尺寸观测 scale： (3.0, 0.75, 0.75)
+  挂牌任务还在： True

@@ -9,7 +9,7 @@ import math
 
 import torch
 
-from isaaclab.utils.math import quat_apply, quat_from_angle_axis, quat_mul
+from isaaclab.utils.math import quat_apply, quat_from_angle_axis, quat_inv, quat_mul
 
 from isaacsimenvs.tasks.play.play_env import PlayEnv
 from isaacsimenvs.tasks.play.utils.goal_sampling import (
@@ -124,6 +124,8 @@ class PreciseAssemblyEnv(PlayEnv):
             self.num_envs, 4, dtype=torch.float32, device=self.device
         )
         self.hole_quat_wxyz[:, 0] = 1.0  # identity default
+        # local patch (shape_sorter lesson 2): which hole_slots entry each env got (-1 = slots unused)
+        self.hole_slot = torch.full((self.num_envs,), -1, dtype=torch.long, device=self.device)
         self.is_random_goal_env = torch.zeros(
             self.num_envs, dtype=torch.bool, device=self.device
         )
@@ -179,6 +181,18 @@ class PreciseAssemblyEnv(PlayEnv):
         self._just_retracted = torch.zeros_like(self.retract_phase)
         # local patch (hang_tag lesson 8): steps in a row the retract condition has held
         self._retract_hold = torch.zeros(self.num_envs, dtype=torch.long, device=self.device)
+        # local patch (shape_sorter lesson 3): symmetric goal set, see goal_symmetries in the cfg
+        self._goal_sym_quats = None
+        if len(pih_cfg.goal_symmetries) > 0:
+            sym = torch.as_tensor(pih_cfg.goal_symmetries, dtype=torch.float32, device=self.device)
+            sym = sym / sym.norm(dim=-1, keepdim=True)
+            if not bool((sym[:, 0].abs() > 1.0 - 1e-6).any()):  # identity must be a member
+                sym = torch.cat([torch.tensor([[1.0, 0.0, 0.0, 0.0]], device=self.device), sym])
+            self._goal_sym_quats = sym  # (S, 4) wxyz
+            self._goal_base_quat = torch.zeros(self.num_envs, 4, device=self.device)
+            self._goal_base_quat[:, 0] = 1.0
+            self._goal_sym_idx = torch.zeros(self.num_envs, dtype=torch.long, device=self.device)
+            self._goal_sym_switch_rate = torch.zeros((), device=self.device)
 
         self.goal_pos_obs_noise = torch.zeros(
             self.num_envs, 3, dtype=torch.float32, device=self.device
@@ -345,13 +359,33 @@ class PreciseAssemblyEnv(PlayEnv):
             hole_y_min, hole_y_max
         )
         self.hole_pos[env_ids, 2] = table_top_z + self._pih_hole_z_offset
+        slot_yaw = None
+        if len(pih_cfg.hole_slots) > 0:  # local patch (shape_sorter lesson 2), see precise_assembly_env_cfg.py
+            slots = torch.as_tensor(pih_cfg.hole_slots, dtype=torch.float32, device=self.device)  # (S, 7)
+            k = torch.randint(slots.shape[0], (n,), device=self.device)
+            lo, hi = slots[k][:, 0:6:2], slots[k][:, 1:6:2]
+            u = lo + (hi - lo) * torch.rand(n, 3, device=self.device)
+            self.hole_pos[env_ids, 0] = table_x + u[:, 0]
+            self.hole_pos[env_ids, 1] = table_y + u[:, 1]
+            self.hole_pos[env_ids, 2] = table_top_z + u[:, 2]
+            self.hole_slot[env_ids] = k
+            slot_yaw = slots[k][:, 6] * (math.pi / 180.0)
         if is_random_goal.any():
             rg_ids = env_ids[is_random_goal]
             self.hole_pos[rg_ids, 0:2] = 0.0
             self.hole_pos[rg_ids, 2] = -1.0
 
         yaw_range_deg = float(pih_cfg.hole_yaw_range_deg)
-        if yaw_range_deg > 0.0:
+        if slot_yaw is not None:  # local patch (shape_sorter lesson 2): the slot's yaw (+ optional jitter)
+            if yaw_range_deg > 0.0:
+                slot_yaw = slot_yaw + (
+                    torch.rand(n, device=self.device) * 2.0 - 1.0
+                ) * yaw_range_deg * (math.pi / 180.0)
+            z_axis = torch.tensor(
+                [0.0, 0.0, 1.0], device=self.device, dtype=torch.float32
+            ).expand(n, -1)
+            hole_quat = quat_from_angle_axis(slot_yaw, z_axis)
+        elif yaw_range_deg > 0.0:
             yaw = (
                 torch.rand(n, device=self.device) * 2.0 - 1.0
             ) * yaw_range_deg * (math.pi / 180.0)
@@ -422,6 +456,8 @@ class PreciseAssemblyEnv(PlayEnv):
 
         self._clear_goal_trackers(env_ids)
         self._write_goal_pose(env_ids, is_first_goal=True)
+        if self._goal_sym_quats is not None:  # local patch (shape_sorter lesson 3): free pick at the start
+            self._update_symmetric_goal(env_ids, free=True)
 
     def _write_goal_pose(self, env_ids: torch.Tensor, is_first_goal: bool = False) -> None:
         n = env_ids.numel()
@@ -519,15 +555,90 @@ class PreciseAssemblyEnv(PlayEnv):
                 )
 
         pose = torch.cat([pos_local + env_origins, quat], dim=-1)
+        if self._goal_sym_quats is not None:  # local patch (shape_sorter lesson 3): keep the chosen member
+            self._goal_base_quat[env_ids] = quat
+            pose[:, 3:7] = quat_mul(quat, self._goal_sym_quats[self._goal_sym_idx[env_ids]])
         self.goal_viz.write_root_pose_to_sim(pose, env_ids=env_ids)
         self.goal_viz.write_root_velocity_to_sim(
             torch.zeros(n, 6, device=self.device), env_ids=env_ids
         )
 
+    def _update_symmetric_goal(self, env_ids: torch.Tensor | None, free: bool) -> None:
+        """Local patch (shape_sorter lesson 3): move goal_viz to the member of the goal set
+        {base * g} with the smallest rotation angle to the object's orientation. Not the keypoint
+        error: Play's 4 keypoints are coplanar, so a 180 deg turn about the in-plane diagonal
+        scores only 2c = 40.6 mm, less than a 90 deg roll (43.1 mm), and the keypoint-nearest
+        member can be 180 deg away (measured in Isaac). Near success (keypoint error <= tolerance)
+        both pick the same member, and the reward is always measured to the chosen member.
+        free=False: switch only if the best member is closer by goal_symmetry_switch_margin_deg.
+        The closest-so-far trackers are deliberately NOT cleared on a switch: clearing would let
+        the policy farm the keypoint reward by rocking across a tie; without it the episode's
+        keypoint reward stays bounded by the starting error."""
+        if env_ids is None:
+            env_ids = torch.arange(self.num_envs, device=self.device)
+        n, sym = env_ids.numel(), self._goal_sym_quats
+        s = sym.shape[0]
+        cand = quat_mul(
+            self._goal_base_quat[env_ids].repeat_interleave(s, 0), sym.repeat(n, 1)
+        ).view(n, s, 4)
+        dot = (cand * self.object.data.root_quat_w[env_ids].unsqueeze(1)).sum(-1).abs()
+        ang = torch.rad2deg(2.0 * torch.acos(dot.clamp(max=1.0)))  # (n, S) rotation angle, deg
+        best = ang.argmin(dim=-1)
+        cur = self._goal_sym_idx[env_ids]
+        if free:
+            new = best
+            write = torch.ones_like(best, dtype=torch.bool)
+        else:
+            gain = ang.gather(1, cur.unsqueeze(1)) - ang.gather(1, best.unsqueeze(1))
+            switch = gain.squeeze(1) > self.cfg.precise_assembly.goal_symmetry_switch_margin_deg
+            new = torch.where(switch, best, cur)
+            write = new != cur
+            self._goal_sym_switch_rate = write.float().mean()
+        self._goal_sym_idx[env_ids] = new
+        rows = write.nonzero(as_tuple=False).squeeze(-1)
+        if rows.numel() > 0:
+            goal_pos = self.goal_viz.data.root_pos_w[env_ids]
+            quat = cand[rows, new[rows]]
+            self.goal_viz.write_root_pose_to_sim(
+                torch.cat([goal_pos[rows], quat], dim=-1), env_ids=env_ids[rows]
+            )
+
     def _clear_goal_trackers(self, env_ids: torch.Tensor) -> None:
         self._closest_keypoint_max_dist[env_ids] = -1.0
         self._closest_fingertip_dist[env_ids] = -1.0
         self._near_goal_steps[env_ids] = 0
+        if getattr(self, "_best_lateral", None) is not None:  # local patch (shape_sorter lesson 6)
+            self._best_lateral[env_ids] = -1.0
+
+    def _insertion_lateral(self) -> tuple[torch.Tensor, torch.Tensor]:
+        """Local patch (shape_sorter lesson 6): (lateral offset of the object's leading end from the
+        goal's axis line [m], mask of envs in the last subgoal outside the retract phase)."""
+        pih_cfg = self.cfg.precise_assembly
+        k = "xyz".index(pih_cfg.insertion_hole_axis)
+        qi = quat_inv(self.hole_quat_wxyz)
+        origin = self.scene.env_origins + self.hole_pos
+        c = quat_apply(qi, self.object.data.root_pos_w - origin)
+        g = quat_apply(qi, self.goal_viz.data.root_pos_w - origin)
+        x_obj = torch.zeros_like(c)
+        x_obj[:, 0] = 1.0
+        ax = quat_apply(qi, quat_apply(self.object.data.root_quat_w, x_obj))
+        e1 = c + ax * pih_cfg.insertion_tip_dist
+        e2 = c - ax * pih_cfg.insertion_tip_dist
+        tip = torch.where((e1[:, k] < e2[:, k]).unsqueeze(-1), e1, e2)  # the deeper end
+        rel = tip - g
+        rel[:, k] = 0.0
+        subgoal_idx = (self._successes % self.env_max_goals).long()
+        active = (subgoal_idx == self.env_max_goals - 1) & ~self.retract_phase & ~self.is_random_goal_env
+        return rel.norm(dim=-1), active
+
+    def _insertion_lateral_reward(self) -> torch.Tensor:
+        """Local patch (shape_sorter lesson 6): scale * (closest-so-far lateral - lateral)+ while pushing in."""
+        lat, active = self._insertion_lateral()
+        best = torch.where(self._best_lateral < 0, lat, self._best_lateral)
+        rew = (best - lat).clamp(min=0) * self.cfg.precise_assembly.insertion_lateral_reward_scale
+        self._best_lateral = torch.where(active, torch.minimum(best, lat), self._best_lateral)
+        self.extras["insertion_lateral_mm"] = (lat * active).sum() / active.sum().clamp(min=1) * 1000
+        return rew * active.float()
 
     def _keypoint_success_tolerance_m(self) -> torch.Tensor:
         pih_cfg = self.cfg.precise_assembly
@@ -640,6 +751,8 @@ class PreciseAssemblyEnv(PlayEnv):
 
     def _get_dones(self) -> tuple[torch.Tensor, torch.Tensor]:
         update_tolerance_curriculum(self)
+        if self._goal_sym_quats is not None:  # local patch (shape_sorter lesson 3): nearest goal member
+            self._update_symmetric_goal(None, free=False)
         compute_intermediate_values(self)
 
         pih_cfg = self.cfg.precise_assembly
@@ -735,6 +848,13 @@ class PreciseAssemblyEnv(PlayEnv):
     def _get_rewards(self) -> torch.Tensor:
         reward = compute_rewards(self)
         pih_cfg = self.cfg.precise_assembly
+        if pih_cfg.insertion_lateral_reward_scale > 0:  # local patch (shape_sorter lesson 6)
+            if getattr(self, "_best_lateral", None) is None:
+                self._best_lateral = torch.full((self.num_envs,), -1.0, device=self.device)
+            lat_rew = self._insertion_lateral_reward()
+            reward = reward + lat_rew
+            self._reward_terms["insertion_lateral_rew"] = lat_rew
+            self._reward_terms["total_reward"] = reward
 
         mean_rg_eps = 0.0
         if self.is_random_goal_env.any():
@@ -807,6 +927,10 @@ class PreciseAssemblyEnv(PlayEnv):
                 pih_cfg.retract_success_tolerance
             )
             self.extras["retract_success_bonus"] = self.retract_success_bonus
+
+        if self._goal_sym_quats is not None:  # local patch (shape_sorter lesson 3)
+            self.extras["goal_sym_switch_rate"] = self._goal_sym_switch_rate
+            self.extras["goal_sym_nonbase_frac"] = (self._goal_sym_idx != 0).float().mean()
 
         log_step_metrics(self)
         self._log_peg_metrics()

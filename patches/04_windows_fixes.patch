@@ -1,0 +1,64 @@
+diff --git a/isaacsimenvs/tasks/play/utils/generate_objects.py b/isaacsimenvs/tasks/play/utils/generate_objects.py
+index a0450f6..3d1232a 100644
+--- a/isaacsimenvs/tasks/play/utils/generate_objects.py
++++ b/isaacsimenvs/tasks/play/utils/generate_objects.py
+@@ -12,6 +12,7 @@ mirrors legacy `env.py:_handle_head_primitives`: per-type sampling with
+ 
+ from __future__ import annotations
+ 
++import hashlib
+ import math
+ import os
+ from pathlib import Path
+@@ -368,6 +369,13 @@ def generate_handle_head_urdfs(
+                 .replace(".", "-")
+                 + ".urdf"
+             )
++            # [Windows patch] The long name above (~170 chars) is used for a directory AND a
++            # file inside it during URDF->USD conversion, which exceeds Windows' 260-char
++            # MAX_PATH. The name is only an identifier (nothing parses it), so on Windows we
++            # keep index + type and replace the float parameters with a short hash.
++            if os.name == "nt":
++                digest = hashlib.md5(fname.encode()).hexdigest()[:10]
++                fname = f"{idx:03d}_{dist.type}_{digest}.urdf"
+             urdf_path = out_dir / fname
+             generate_handle_head_urdf(
+                 path=urdf_path,
+diff --git a/rl_games/rl_games/algos_torch/torch_ext.py b/rl_games/rl_games/algos_torch/torch_ext.py
+index 7c3d2bb..9d1cde3 100644
+--- a/rl_games/rl_games/algos_torch/torch_ext.py
++++ b/rl_games/rl_games/algos_torch/torch_ext.py
+@@ -71,11 +71,29 @@ def safe_filesystem_op(func, *args, **kwargs):
+     raise RuntimeError(f'Could not execute {func}, give up after {num_attempts} attempts...')
+ 
+ def safe_symlink(src, dst):
++    if os.name != 'nt':
++        try:
++            safe_filesystem_op(os.remove, dst)
++        except (FileExistsError, RuntimeError):
++            pass
++        safe_filesystem_op(os.symlink, src, dst)
++        return
++
++    # [Windows patch] Creating symlinks needs admin rights or Developer Mode (WinError 1314),
++    # and the retry loop above would sleep 1+2+4+8+16 s on every attempt before crashing.
++    # Use a hard link instead (no special rights on NTFS, instant, and it follows in-place
++    # rewrites of the source file like the symlink did); fall back to a plain copy.
++    import shutil
++    src_abs = src if os.path.isabs(src) else os.path.normpath(os.path.join(os.path.dirname(dst), src))
++    if os.path.lexists(dst):
++        os.remove(dst)
+     try:
+-        safe_filesystem_op(os.remove, dst)
+-    except (FileExistsError, RuntimeError):
+-        pass
+-    safe_filesystem_op(os.symlink, src, dst)
++        os.symlink(src, dst)
++    except OSError:
++        try:
++            os.link(src_abs, dst)
++        except OSError:
++            shutil.copyfile(src_abs, dst)
+ 
+ def safe_save(state, filename):
+     return safe_filesystem_op(torch.save, state, filename)
